@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, slugify } from '../../lib';
+import { SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/post/${post.id}/`, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  image: d.cover ? [d.cover] : undefined,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  inLanguage: 'ar',
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: SITE_TITLE, url: Astro.site?.href },
+  keywords: d.keywords.length ? d.keywords.join(', ') : undefined,
+};
+---
+<Base title={d.seoTitle ?? d.title} description={d.description} image={d.cover} type="article" keywords={d.keywords}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.pubDate.toISOString()} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <article>
+    <header class="post-head">
+      <span class="meta"><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time>{d.minutesToRead && ` · ${d.minutesToRead} دقائق قراءة`}</span>
+      <h1>{d.title}</h1>
+      {d.categories.length > 0 && (
+        <ul class="chips" aria-label="التصنيفات">
+          {d.categories.map((c) => <li><a href={`/blog/categories/${slugify(c)}/`}>{c}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+      {d.tags.length > 0 && (
+        <ul class="chips" aria-label="الوسوم">
+          {d.tags.map((t) => <li><a href={`/blog/tags/${slugify(t)}/`}>#{t}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </article>
+</Base>

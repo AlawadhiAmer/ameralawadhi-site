@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib';
+interface Props { post: CollectionEntry<'blog'>; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const { title, description, cover, pubDate, minutesToRead } = post.data;
+---
+<article class="card">
+  <a href={`/post/${post.id}/`}>
+    {cover && <img src={cover} alt="" width="640" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+    <div class="body">
+      <span class="meta"><time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>{minutesToRead && ` · ${minutesToRead} دقائق قراءة`}</span>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </a>
+</article>

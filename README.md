@@ -1,0 +1,47 @@
+# ameralawadhi.ae
+
+Amer Alawadhi's Arabic blog, built with [Astro](https://astro.build). Moved from Wix in December 2026.
+
+## Run it
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+```
+
+## Add a post
+
+Create a file in `src/content/blog/`, named after the post's URL (for example `my-new-review.md` becomes `/post/my-new-review/`):
+
+```md
+---
+title: "عنوان المقال"
+slug: "my-new-review"
+description: "وصف قصير يظهر في جوجل وفي بطاقة المقال."
+pubDate: 2026-12-20T10:00:00Z
+cover: "/images/my-new-review/cover.jpg"
+categories: ["technology"]
+tags: ["Apple"]
+keywords: ["كلمة مفتاحية"]
+minutesToRead: 3
+---
+
+نص المقال بالـ Markdown.
+```
+
+Put images in `public/images/<slug>/`. To embed a YouTube Short, paste:
+
+```html
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="YouTube video" loading="lazy" allowfullscreen></iframe></div>
+```
+
+Set `draft: true` to keep a post off the live site.
+
+## URLs
+
+Post URLs match the old Wix ones (`/post/<slug>`), so existing links and Google results keep working.
+
+## Hosting
+
+Any static host works (Cloudflare Pages, Netlify, Vercel). Build command `npm run build`, output folder `dist`.

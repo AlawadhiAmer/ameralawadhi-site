@@ -1,0 +1,75 @@
+---
+import '@fontsource/almarai/arabic-400.css';
+import '@fontsource/almarai/arabic-700.css';
+import '@fontsource/almarai/arabic-800.css';
+import '@fontsource/almarai/latin-400.css';
+import '@fontsource/almarai/latin-700.css';
+import '@fontsource/almarai/latin-800.css';
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  keywords?: string[];
+}
+const { title, description = SITE_DESCRIPTION, image, type = 'website', keywords = [] } = Astro.props;
+const fullTitle = title ? (title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}`) : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/blog/', label: 'المدونة' },
+];
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#05122B" />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="ar_AE" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{SITE_TITLE}</a>
+        <nav class="nav" aria-label="القائمة الرئيسية">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {SITE_TITLE}</span>
+        <span>
+          <a href={SOCIAL.tiktok} rel="me noopener" target="_blank">تيك توك</a>
+          · <a href="/rss.xml">RSS</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
