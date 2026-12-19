@@ -6,7 +6,15 @@ import { SITE_TITLE } from '../../consts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  // Arabic addresses also get a plain-English copy, so a host that mishandles
+  // Arabic file names can serve them through the rewrites in public/_redirects.
+  return posts.flatMap((post) => {
+    const paths = [{ params: { slug: post.id }, props: { post } }];
+    if (!/^[\x00-\x7f]+$/.test(post.id) && post.data.wixId) {
+      paths.push({ params: { slug: `p-${post.data.wixId.slice(0, 8)}` }, props: { post } });
+    }
+    return paths;
+  });
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
@@ -26,7 +34,7 @@ const jsonLd = {
   keywords: d.keywords.length ? d.keywords.join(', ') : undefined,
 };
 ---
-<Base title={d.seoTitle ?? d.title} description={d.description} image={d.cover} type="article" keywords={d.keywords}>
+<Base title={d.seoTitle ?? d.title} description={d.description} image={d.cover} type="article" keywords={d.keywords} canonicalPath={`/post/${post.id}/`}>
   <Fragment slot="head">
     <meta property="article:published_time" content={d.pubDate.toISOString()} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

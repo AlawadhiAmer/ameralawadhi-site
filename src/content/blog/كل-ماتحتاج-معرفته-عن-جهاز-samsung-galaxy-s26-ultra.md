@@ -4,7 +4,7 @@ slug: "كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra"
 description: "تعرف على مواصفات Samsung Galaxy S26 Ultra مع كاميرا 200MP، معالج Qualcomm Snapdragon 8 Elite Gen 5، تصوير 8K، وميزات Galaxy AI الذكية."
 seoTitle: "Samsung Galaxy S26 Ultra: المواصفات والمميزات | عامر العوضي"
 pubDate: 2026-03-09T11:35:05.225Z
-cover: "/images/كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra/cover.jpg"
+cover: "/images/post-6b7cbbc8/cover.jpg"
 categories: ["AI-Powered Productivity","Smartphone Innovations","technology","AI-Driven Smartphones","Productivity"]
 tags: ["Samsung Galaxy S26 Ultra Features","Advanced Smartphone Technology","AI-Powered Mobile Innovations","samsung","smart phone","mobile"]
 keywords: ["Samsung Galaxy S26 Ultra"]
@@ -35,7 +35,7 @@ wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
 
 ---
 
-![](/images/كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra/cover.jpg)
+![](/images/post-6b7cbbc8/cover.jpg)
 
 1. ## أداء قوي بمعالج Snapdragon الجديد
 
@@ -92,7 +92,7 @@ wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
 
 من أبرز هذه الميزات:
 
-![](/images/كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra/img-2.jpg)
+![](/images/post-6b7cbbc8/img-2.jpg)
 
                                        *صورة توضيحية لميزة Now Brief
 
@@ -109,7 +109,7 @@ wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
 
 ميزة ذكية تقترح أوقاتًا بديلة للاجتماعات في حال وجود تعارض في جدولك.
 
-<video class="post-video" src="/images/كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra/video-3.mp4" controls preload="metadata" playsinline></video>
+<video class="post-video" src="/images/post-6b7cbbc8/video-3.mp4" controls preload="metadata" playsinline></video>
 
 ### 6.3 تعديل الصور بالذكاء الاصطناعي
 
@@ -133,7 +133,7 @@ wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
 1. **فضي ظلّي** (Silver Shadow)
 2. **ذهبي وردي** (Pink Gold)
 
-![](/images/كل-ماتحتاج-معرفته-عن-جهاز-samsung-galaxy-s26-ultra/img-4.png)
+![](/images/post-6b7cbbc8/img-4.png)
 
 ---
 
