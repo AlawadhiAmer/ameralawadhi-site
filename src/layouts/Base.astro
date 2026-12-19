@@ -6,7 +6,7 @@ import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/almarai/latin-800.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID } from '../consts';
 
 interface Props {
   title?: string;
@@ -53,6 +53,18 @@ const nav = [
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <slot name="head" />
+    {GA_MEASUREMENT_ID && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+        <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+          // Google Analytics: counts page views (each blog post shows up under its own page path and title).
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </Fragment>
+    )}
     <script is:inline>
       // Finish Netlify Identity invites and password resets, then send the editor to /admin/.
       if (/(invite|recovery|confirmation)_token|access_token/.test(location.hash)) {

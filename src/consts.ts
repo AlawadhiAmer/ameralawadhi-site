@@ -9,3 +9,6 @@ export const SOCIAL = [
   { name: 'يوتيوب', label: 'YouTube', url: 'https://www.youtube.com/@AmerAlawadhi' },
   { name: 'إكس', label: 'X', url: 'https://x.com/AlawadhiAmer' },
 ];
+
+// Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn tracking off.
+export const GA_MEASUREMENT_ID = '';
