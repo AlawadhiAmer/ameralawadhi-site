@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib';
+import { EMAIL } from '../consts';
+import data from '../data/work-with-me.json';
+const work = (await getPosts()).slice(0, 3);
+---
+<Base title="اعمل معي" description="للعلامات التجارية: تعاون إعلاني مع عامر العوضي على إنستغرام وتيك توك ويوتيوب والموقع. أرقام المتابعين والخدمات وطريقة التواصل.">
+  <section class="hero wrap">
+    <h1>اعمل معي</h1>
+    <p>أقدّم أخبار التقنية ومراجعات الأجهزة بالعربي من دبي. إذا عندك منتج أو عرض تبغى توصله لجمهور تقني في الإمارات والخليج، خلنا نشتغل مع بعض.</p>
+  </section>
+
+  <section class="wrap wwm">
+    <h2 class="section-title">الأرقام</h2>
+    <div class="stats">
+      {data.highlights.map((h) => <div class="stat"><strong>{h.value}</strong><span>{h.label}</span></div>)}
+    </div>
+    <ul class="platforms">
+      {data.platforms.map((p) => (
+        <li><a href={p.url} rel="me noopener" target="_blank"><b>{p.name}</b><span dir="ltr">{p.handle}</span><strong>{p.followers}</strong><small>متابع</small></a></li>
+      ))}
+    </ul>
+    <p class="meta">آخر تحديث للأرقام: {data.updated}.</p>
+
+    <h2 class="section-title">ماذا أقدّم</h2>
+    <div class="services">
+      {data.services.map((s) => <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+    </div>
+
+    {data.brands.length > 0 && (
+      <Fragment>
+        <h2 class="section-title">عملت مع</h2>
+        <ul class="brand-wall" dir="ltr">
+          {data.brands.map((b) => (
+            <li title={b.name}>
+              {b.logo
+                ? <img src={b.logo} alt={b.name} loading="lazy" style={b.scale ? `--s:${b.scale}` : undefined} />
+                : <span class="wordmark">{b.name}</span>}
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    )}
+
+    <h2 class="section-title">من أعمالي</h2>
+    <div class="grid">
+      {work.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="page" id="enquiry">
+    <h2>اطلب تعاونًا</h2>
+    <p>املأ النموذج وسأرد عليك خلال يومين، أو راسلني مباشرة على <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    <form class="contact" name="work-with-me" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-url">
+      <input type="hidden" name="form-name" value="work-with-me" />
+      <p hidden><label>لا تملأ هذا الحقل <input name="company-url" /></label></p>
+      <div class="row">
+        <label>الاسم <input name="name" autocomplete="name" required /></label>
+        <label>الشركة أو العلامة التجارية <input name="brand" autocomplete="organization" required /></label>
+      </div>
+      <label>البريد الإلكتروني <input type="email" name="email" autocomplete="email" required /></label>
+      <label>نوع التعاون
+        <select name="type">
+          {data.services.map((s) => <option>{s.title}</option>)}
+          <option>أخرى</option>
+        </select>
+      </label>
+      <label>الميزانية التقريبية (اختياري) <input name="budget" /></label>
+      <label>تفاصيل الحملة <textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">إرسال الطلب</button>
+    </form>
+  </section>
+</Base>

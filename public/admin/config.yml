@@ -57,3 +57,41 @@ collections:
       - { name: reviewColor, label: "صفحة المراجعات: لون البطاقة", widget: color, required: false }
       - { name: draft, label: مسودة (لا تظهر في الموقع), widget: boolean, default: false, required: false }
       - { name: body, label: نص المقال, widget: markdown }
+
+  - name: pages
+    label: صفحات
+    files:
+      - name: work-with-me
+        label: صفحة اعمل معي (الأرقام والخدمات)
+        file: src/data/work-with-me.json
+        format: json
+        fields:
+          - { name: updated, label: "آخر تحديث للأرقام (مثل: ديسمبر 2026)", widget: string }
+          - name: platforms
+            label: المنصات
+            widget: list
+            fields:
+              - { name: name, label: المنصة, widget: string }
+              - { name: handle, label: الحساب, widget: string }
+              - { name: followers, label: "عدد المتابعين (مثل: 62 ألف)", widget: string }
+              - { name: url, label: الرابط, widget: string }
+          - name: highlights
+            label: الأرقام البارزة
+            widget: list
+            fields:
+              - { name: value, label: الرقم, widget: string }
+              - { name: label, label: الوصف, widget: string }
+          - name: services
+            label: الخدمات
+            widget: list
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text }
+          - name: brands
+            label: علامات تجارية عملت معها (بالترتيب من الأهم)
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: الاسم, widget: string }
+              - { name: logo, label: "الشعار (SVG أو PNG شفاف، اختياري)", widget: image, required: false }
+              - { name: scale, label: "حجم الشعار (1 عادي، 1.5 أكبر)", widget: number, value_type: float, required: false }
