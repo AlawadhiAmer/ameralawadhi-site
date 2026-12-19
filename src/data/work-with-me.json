@@ -109,6 +109,11 @@
       "scale": 1.2
     },
     {
+      "name": "ZEEKR",
+      "logo": "/images/brands/zeekr.svg",
+      "scale": 1.3
+    },
+    {
       "name": "Virgin Mobile",
       "logo": "/images/brands/virgin.svg",
       "scale": 1.9
@@ -117,7 +122,14 @@
       "name": "42 Abu Dhabi"
     },
     {
+      "name": "Creality",
+      "logo": "/images/brands/creality.svg"
+    },
+    {
       "name": "Ultrahuman"
+    },
+    {
+      "name": "boAt"
     },
     {
       "name": "RingConn"
@@ -132,7 +144,10 @@
       "name": "SOUNDPEATS"
     },
     {
-      "name": "Zekker"
+      "name": "Lawaken"
+    },
+    {
+      "name": "Bugani"
     }
   ]
 }
