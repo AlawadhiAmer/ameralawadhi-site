@@ -36,5 +36,24 @@ collections:
       - { name: tags, label: الوسوم, widget: list, required: false, default: [] }
       - { name: keywords, label: كلمات مفتاحية (SEO), widget: list, required: false, default: [] }
       - { name: minutesToRead, label: دقائق القراءة, widget: number, value_type: int, required: false, default: 3 }
+      - { name: reviewCategory, label: "صفحة المراجعات: التصنيف (مثل سماعات، هواتف)", widget: string, required: false }
+      - name: reviewArt
+        label: "صفحة المراجعات: الرسمة"
+        widget: select
+        required: false
+        options:
+          - { label: هاتف, value: phone }
+          - { label: سماعات, value: earbuds }
+          - { label: جهاز لوحي, value: ipad }
+          - { label: قارئ كتب, value: kindle }
+          - { label: جهاز ألعاب, value: psp }
+          - { label: نظارة ذكية, value: glasses }
+          - { label: معالج / كمبيوتر, value: chip }
+          - { label: برنامج / ملف, value: pdf }
+          - { label: سيارة, value: car }
+          - { label: مكتب, value: desk }
+          - { label: تسوق / عروض, value: cart }
+          - { label: عام, value: default }
+      - { name: reviewColor, label: "صفحة المراجعات: لون البطاقة", widget: color, required: false }
       - { name: draft, label: مسودة (لا تظهر في الموقع), widget: boolean, default: false, required: false }
       - { name: body, label: نص المقال, widget: markdown }
