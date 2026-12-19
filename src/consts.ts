@@ -11,4 +11,4 @@ export const SOCIAL = [
 ];
 
 // Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn tracking off.
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-1NEYRP0PGE';
