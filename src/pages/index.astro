@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 const posts = (await getPosts()).slice(0, 9);
 ---
-<Base>
+<Base title="Amer Alawadhi, Technology | Review">
   <section class="hero wrap">
     <h1>{SITE_TITLE}</h1>
     <p>{SITE_DESCRIPTION}</p>

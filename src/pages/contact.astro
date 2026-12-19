@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, SOCIAL } from '../consts';
+---
+<Base title="تواصل معي" description="للتعاون أو الاستفسار، تواصل مع عامر العوضي.">
+  <section class="page">
+    <h1>تواصل معي</h1>
+    <p>دبي، الإمارات<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <ul class="chips">
+      {SOCIAL.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.name}</a></li>)}
+    </ul>
+    <h2>راسلني</h2>
+    <p>للتعاون أو الاستفسار، املأ النموذج وسأرد عليك في أقرب وقت.</p>
+    <!-- Netlify Forms: submissions appear in the Netlify dashboard and can be emailed to you. -->
+    <form class="contact" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>لا تملأ هذا الحقل <input name="company" /></label></p>
+      <div class="row">
+        <label>الاسم الأول <input name="first-name" autocomplete="given-name" required /></label>
+        <label>اسم العائلة <input name="last-name" autocomplete="family-name" /></label>
+      </div>
+      <label>البريد الإلكتروني <input type="email" name="email" autocomplete="email" required /></label>
+      <label>الموضوع <input name="subject" /></label>
+      <label>رسالتك <textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+</Base>

@@ -4,7 +4,7 @@ slug: "قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5"
 description: "تعرّف على تقنية DLSS 5 من NVIDIA والتصيير العصبي بالذكاء الاصطناعي، والفرق عن الإصدارات السابقة، وتأثيرها على الألعاب وموعد توفرها."
 seoTitle: "DLSS 5 من NVIDIA: ما الجديد وكيف يعمل؟ | عامر العوضي"
 pubDate: 2026-04-12T10:40:10.438Z
-cover: "https://static.wixstatic.com/media/00faf8_5f443f8321dd4dc4a3605f86347f599e~mv2.png"
+cover: "/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/cover.png"
 categories: ["technology","Ai","AI in Gaming","Graphics Technology","NVIDIA Innovations"]
 tags: ["DLSS 5 Features","AI in Gaming","Graphics Technology","Neural Rendering","NVIDIA Innovations"]
 keywords: ["DLSS 5"]
@@ -45,7 +45,7 @@ wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
 
 ---
 
-![](https://static.wixstatic.com/media/00faf8_5f443f8321dd4dc4a3605f86347f599e~mv2.png)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/cover.png)
 
 1. ## **ما هو DLSS 5؟**
 
@@ -55,20 +55,20 @@ wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
 
 بمعنى آخر، لم تعد التقنية تكتفي بتكبير الصورة أو توليد إطارات إضافية، بل أصبحت تستخدم الذكاء الاصطناعي من أجل:
 
-![](https://static.wixstatic.com/media/00faf8_35260f779a294833b1a02b2ee109762b~mv2.png)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/img-2.png)
 
 - إنشاء تفاصيل بصرية جديدة
 - تحسين الإضاءة والظلال بشكل واقعي
 - إعادة بناء العناصر داخل المشهد (مثل الوجوه والملابس) 
 - 
-![](https://static.wixstatic.com/media/00faf8_b09a5aa8d94c4423a686639cbe59182c~mv2.png)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/img-3.png)
 
 1. ## **الفرق بين DLSS 5 والإصدارات السابقة**
 
 1. ### نظام DLSS 2
   1. تحسين الدقة باستخدام الذكاء الاصطناعي
   2. أداء أفضل مع جودة عالية
-![](https://static.wixstatic.com/media/00faf8_cf9563320bd942b592f2465338bdc2f3~mv2.jpg)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/img-4.jpg)
 2. ### نظام DLSS 3 
   1. إضافة **Frame Generation (توليد الإطارات)**
   2. سلاسة أعلى في الألعاب
@@ -84,7 +84,7 @@ wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
 ### **النتيجة:**
     - أعلى FPS  
     - تجربة أكثر سلاسة
-![](https://static.wixstatic.com/media/00faf8_b1b18d79fb0f41fc808f513db7487cd9~mv2.png)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/img-5.png)
 
 ## **3. وظيفة DLSS5**
 
@@ -103,7 +103,7 @@ wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
 
 وهذا يعني أن الذكاء الاصطناعي أصبح **شريكًا في عملية الرسم نفسها**، وليس مجرد أداة تحسين.
 
-![](https://static.wixstatic.com/media/00faf8_cea2cb1412574e258f1e2a6a9f8f6ca2~mv2.jpg)
+![](/images/قوة-الذكاء-الاصطناعي-مع-nvidia-في-تحديث-dlss5/img-6.jpg)
 
 1. ## **التأثير على الألعاب**
 

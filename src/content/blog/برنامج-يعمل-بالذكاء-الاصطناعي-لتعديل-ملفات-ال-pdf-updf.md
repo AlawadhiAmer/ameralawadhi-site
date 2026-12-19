@@ -4,7 +4,7 @@ slug: "برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-مل
 description: "تعرّف على برنامج UPDF لتعديل ملفات PDF وتحويلها إلى Word وExcel وPowerPoint، مع الترجمة والتلخيص بالذكاء الاصطناعي ودعم كامل للغة العربية."
 seoTitle: "UPDF: تعديل ملفات PDF بالذكاء الاصطناعي | عامر العوضي"
 pubDate: 2026-03-11T12:49:56.295Z
-cover: "https://static.wixstatic.com/media/00faf8_fcceba59078440ae8498d244d7e23993~mv2.png"
+cover: "/images/برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-ملفات-ال-pdf-updf/cover.png"
 categories: ["AI-Powered Productivity","technology","PDF Editing Tools","Ai","Smart Document Solutions","Productivity"]
 tags: ["AI-Powered PDF Tools","UPDF Features","PDF Editing for Arabic Users"]
 keywords: ["برنامج UPDF"]
@@ -36,7 +36,7 @@ wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
 
 ---
 
-![](https://static.wixstatic.com/media/00faf8_fcceba59078440ae8498d244d7e23993~mv2.png)
+![](/images/برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-ملفات-ال-pdf-updf/cover.png)
 
 1. ## ما هو برنامج UPDF؟
 برنامج **UPDF** هو محرر ملفات PDF متكامل يتيح لك تعديل الملفات وإدارتها بسهولة من خلال واجهة بسيطة وسريعة. يمكن استخدامه على عدة أنظمة تشغيل مثل **Windows وMac وiOS وAndroid**، مما يسمح لك بالعمل على ملفاتك من أكثر من جهاز بسهولة.
@@ -52,7 +52,7 @@ wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
   - تعديل الخطوط
   - حذف أو إضافة محتوى جديد
 
-![](https://static.wixstatic.com/media/00faf8_02afc21c298e4dada486121590e40e82~mv2.png)
+![](/images/برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-ملفات-ال-pdf-updf/img-2.png)
 
 ### 2.2. تحويل ملفات PDF إلى صيغ أخرى
 من أهم ميزات البرنامج إمكانية تحويل ملفات PDF إلى عدة صيغ مختلفة مثل:
@@ -70,7 +70,7 @@ wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
   - الرسم مباشرة على ملف PDF
 وهذا مفيد جداً عند مراجعة المستندات أو العمل الجماعي.
 
-![](https://static.wixstatic.com/media/00faf8_450fdfb841b6415ca0862e0176e28759~mv2.png)
+![](/images/برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-ملفات-ال-pdf-updf/img-3.png)
 
 ### 2.4. الذكاء الاصطناعي داخل البرنامج
 يحتوي **UPDF** على مساعد ذكاء اصطناعي يمكنه مساعدتك أثناء العمل على الملفات.
@@ -92,7 +92,7 @@ wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
 2. ## التخزين السحابي في UPDF
 يوفر البرنامج مساحة تخزين سحابية تسمح لك بحفظ ملفاتك والوصول إليها من أي جهاز.
 وهذا يعني أنك تستطيع البدء بالعمل على ملف في جهاز، ثم إكماله لاحقاً من جهاز آخر دون فقدان أي تعديلات.
-![](https://static.wixstatic.com/media/00faf8_bdab7c558aaf4381a251b600fd1e3916~mv2.png)
+![](/images/برنامج-يعمل-بالذكاء-الاصطناعي-لتعديل-ملفات-ال-pdf-updf/img-4.png)
 3. ## لماذا يعتبر UPDF خياراً جيداً؟
 هناك العديد من برامج تعديل PDF، لكن **UPDF** يتميز بعدة نقاط:
   1. دعم **اللغة العربية**

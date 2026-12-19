@@ -4,7 +4,7 @@ slug: "ipad-mini-oled-uae-price-specs"
 description: "تعرّف على آيباد ميني الجديد بشاشة OLED مقاس 8.5 إنش ومعالج A20 Pro، وأسعاره في الإمارات وخيار Nano-texture، مع فيديو عامر العوضي."
 seoTitle: "آيباد ميني OLED: المواصفات والسعر في الإمارات | عامر العوضي"
 pubDate: 2026-11-06T11:28:44.791Z
-cover: "https://static.wixstatic.com/media/00faf8_805ebcc4f17249228094ef4954757f2a~mv2.png"
+cover: "/images/ipad-mini-oled-uae-price-specs/cover.png"
 categories: []
 tags: ["iPad mini","Apple","OLED"]
 keywords: ["آيباد ميني OLED","سعر آيباد ميني في الإمارات","iPad mini A20 Pro","آيباد ميني الجديد"]
@@ -33,7 +33,7 @@ wixId: "9efa6e94-cdd6-494a-9de5-4d8768989400"
 
 يعني عند مقارنة السعات، لا تنظر إلى مساحة التخزين وحدها. وفي الوقت نفسه، زيادة المواصفات ما تعني أنك تحتاج أغلى نسخة؛ خلّ التطبيقات والملفات اللي تستخدمها فعليًا هي اللي تحدد اختيارك.
 
-![واجهة تحرير الفيديو على آيباد ميني. المصدر: آبل.](https://static.wixstatic.com/media/00faf8_3357dc8ab3e647aeba6a7faed78e3eac~mv2.png)
+![واجهة تحرير الفيديو على آيباد ميني. المصدر: آبل.](/images/ipad-mini-oled-uae-price-specs/img-2.png)
 
 واجهة تحرير الفيديو على آيباد ميني. المصدر: آبل.
 
@@ -47,11 +47,11 @@ wixId: "9efa6e94-cdd6-494a-9de5-4d8768989400"
 
 يتوفر الآيباد ميني الجديد بلونين على متجر آبل الإمارات: ميدنايت (Midnight) وستارلايت (Starlight). عند اختيار جهازك، تأكد من اللون والسعة ونوع الاتصال في ملخص الطلب.
 
-![آيباد ميني بلون ستارلايت (Starlight). المصدر: آبل.](https://static.wixstatic.com/media/00faf8_b98b61a891f94370b27658103649d786~mv2.jpg)
+![آيباد ميني بلون ستارلايت (Starlight). المصدر: آبل.](/images/ipad-mini-oled-uae-price-specs/img-3.jpg)
 
 آيباد ميني بلون ستارلايت (Starlight). المصدر: آبل.
 
-![تفاصيل الآيباد ميني بلون ميدنايت (Midnight). المصدر: آبل.](https://static.wixstatic.com/media/00faf8_48c9aa1903dd4a57b4891d769bf0ad95~mv2.jpg)
+![تفاصيل الآيباد ميني بلون ميدنايت (Midnight). المصدر: آبل.](/images/ipad-mini-oled-uae-price-specs/img-4.jpg)
 
 تفاصيل الآيباد ميني بلون ميدنايت (Midnight). المصدر: آبل.
 

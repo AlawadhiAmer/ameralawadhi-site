@@ -6,7 +6,7 @@ import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/almarai/latin-800.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE } from '../consts';
 
 interface Props {
   title?: string;
@@ -21,7 +21,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'الرئيسية' },
+  { href: '/مراجعات/', label: 'مراجعات' },
+  { href: '/links/', label: 'الروابط' },
   { href: '/blog/', label: 'المدونة' },
+  { href: '/about/', label: 'نبذة عني' },
+  { href: '/contact/', label: 'تواصل معي' },
 ];
 ---
 <!doctype html>
@@ -51,10 +55,10 @@ const nav = [
     <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">{SITE_TITLE}</a>
+        <a class="brand" href="/">{BRAND}<small>{TAGLINE}</small></a>
         <nav class="nav" aria-label="القائمة الرئيسية">
           {nav.map((n) => (
-            <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(encodeURI(n.href)) || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
       </div>
@@ -64,10 +68,10 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE_TITLE}</span>
-        <span>
-          <a href={SOCIAL.tiktok} rel="me noopener" target="_blank">تيك توك</a>
-          · <a href="/rss.xml">RSS</a>
+        <span>© {new Date().getFullYear()} {SITE_TITLE}. جميع الحقوق محفوظة.</span>
+        <span class="social">
+          {SOCIAL.map((s) => <a href={s.url} rel="me noopener" target="_blank">{s.name}</a>)}
+          <a href="/rss.xml">RSS</a>
         </span>
       </div>
     </footer>

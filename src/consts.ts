@@ -1,5 +1,11 @@
 export const SITE_TITLE = 'عامر العوضي';
-export const SITE_DESCRIPTION = 'مراجعات تقنية وسيارات وعروض في الإمارات بالعربي، من فيديوهات عامر العوضي.';
-export const SOCIAL = {
-  tiktok: 'https://www.tiktok.com/@amer.alawadhi',
-};
+export const BRAND = 'ع.العوضي';
+export const TAGLINE = 'اخبار تقنيه';
+export const SITE_DESCRIPTION = 'أخبار التكنولوجيا ومراجعات الأجهزة بالعربي من دبي: هواتف، أجهزة ذكية، ذكاء اصطناعي، ألعاب وسيارات، مع فيديوهات عامر العوضي.';
+export const EMAIL = 'Alawadhi.amer@gmail.com';
+export const SOCIAL = [
+  { name: 'إنستغرام', label: 'Instagram', url: 'https://www.instagram.com/amer.alawadhi' },
+  { name: 'تيك توك', label: 'TikTok', url: 'https://www.tiktok.com/@amer.alawadhi' },
+  { name: 'يوتيوب', label: 'YouTube', url: 'https://www.youtube.com/@AmerAlawadhi' },
+  { name: 'إكس', label: 'X', url: 'https://x.com/AlawadhiAmer' },
+];

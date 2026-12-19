@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SOCIAL } from '../consts';
+---
+<Base title="روابط عامر العوضي" description="كل حسابات عامر العوضي في مكان واحد.">
+  <section class="page">
+    <h1>الروابط</h1>
+    <ul class="link-list">
+      {SOCIAL.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.name}</a></li>)}
+      <li><a href="/blog/">المدونة</a></li>
+    </ul>
+  </section>
+</Base>
