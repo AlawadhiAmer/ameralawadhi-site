@@ -108,10 +108,14 @@
       "name": "noon"
     },
     {
-      "name": "Carrefour"
+      "name": "Carrefour",
+      "logo": "/images/brands/carrefour.svg",
+      "scale": 1.3
     },
     {
-      "name": "Sedar"
+      "name": "Sedar",
+      "logo": "/images/brands/sedar.png",
+      "scale": 1.5
     },
     {
       "name": "realme"
@@ -160,7 +164,9 @@
       "name": "RingConn"
     },
     {
-      "name": "Hollyland"
+      "name": "Hollyland",
+      "logo": "/images/brands/hollyland.svg",
+      "scale": 1.1
     },
     {
       "name": "Saramonic"
