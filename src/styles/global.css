@@ -111,3 +111,21 @@ form.contact button:hover { background: var(--champagne); }
   form.contact .row { grid-template-columns: 1fr; }
   .hero { padding: 40px 0 24px; }
 }
+
+/* work with me */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.stat { background: var(--card); border: 1px solid var(--grid); border-radius: var(--radius); padding: 20px; display: grid; gap: 4px; }
+.stat strong { font-size: 2rem; font-weight: 800; color: var(--ice); line-height: 1.2; }
+.stat span { color: var(--glow); font-size: .95rem; line-height: 1.6; }
+.platforms { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.platforms a { display: grid; gap: 2px; text-align: center; padding: 18px; background: var(--ocean); border: 1px solid var(--grid); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.platforms a:hover { border-color: var(--rose); }
+.platforms b { color: var(--champagne); }
+.platforms span, .platforms small { color: var(--glow); font-size: .9rem; }
+.platforms strong { font-size: 1.6rem; font-weight: 800; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.service { background: var(--card); border: 1px solid var(--grid); border-radius: var(--radius); padding: 18px 20px; }
+.service h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.service p { margin: 0; color: var(--glow); font-size: .95rem; line-height: 1.7; }
+.brands span { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--grid); color: var(--champagne); }
+form.contact select { font: inherit; font-size: 16px; color: var(--text); background: var(--ocean); border: 1px solid var(--grid); border-radius: 10px; padding: 10px 12px; }
