@@ -76,6 +76,11 @@
       "scale": 1.3
     },
     {
+      "name": "Huawei",
+      "logo": "/images/brands/huawei.svg",
+      "scale": 1.3
+    },
+    {
       "name": "ASUS",
       "logo": "/images/brands/asus.svg"
     },
@@ -95,13 +100,24 @@
       "logo": "/images/brands/western-digital.svg"
     },
     {
+      "name": "Razer",
+      "logo": "/images/brands/razer.svg",
+      "scale": 2
+    },
+    {
       "name": "noon"
     },
     {
       "name": "Carrefour"
     },
     {
+      "name": "Sedar"
+    },
+    {
       "name": "realme"
+    },
+    {
+      "name": "POCO"
     },
     {
       "name": "Anker",
@@ -109,9 +125,15 @@
       "scale": 1.2
     },
     {
+      "name": "UGREEN"
+    },
+    {
       "name": "ZEEKR",
       "logo": "/images/brands/zeekr.svg",
       "scale": 1.3
+    },
+    {
+      "name": "One Moto"
     },
     {
       "name": "Virgin Mobile",
@@ -132,6 +154,9 @@
       "name": "boAt"
     },
     {
+      "name": "QCY"
+    },
+    {
       "name": "RingConn"
     },
     {
@@ -148,6 +173,12 @@
     },
     {
       "name": "Bugani"
+    },
+    {
+      "name": "Troops UAE"
+    },
+    {
+      "name": "Camel Tech"
     }
   ]
 }
