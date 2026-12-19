@@ -1,21 +1,138 @@
 {
   "updated": "ديسمبر 2026",
   "platforms": [
-    { "name": "تيك توك", "handle": "@amer.alawadhi", "followers": "62 ألف", "url": "https://www.tiktok.com/@amer.alawadhi" },
-    { "name": "يوتيوب", "handle": "@AmerAlawadhi", "followers": "32 ألف", "url": "https://www.youtube.com/@AmerAlawadhi" },
-    { "name": "إنستغرام", "handle": "@amer.alawadhi", "followers": "25 ألف", "url": "https://www.instagram.com/amer.alawadhi" }
+    {
+      "name": "تيك توك",
+      "handle": "@amer.alawadhi",
+      "followers": "62 ألف",
+      "url": "https://www.tiktok.com/@amer.alawadhi"
+    },
+    {
+      "name": "يوتيوب",
+      "handle": "@AmerAlawadhi",
+      "followers": "32 ألف",
+      "url": "https://www.youtube.com/@AmerAlawadhi"
+    },
+    {
+      "name": "إنستغرام",
+      "handle": "@amer.alawadhi",
+      "followers": "25 ألف",
+      "url": "https://www.instagram.com/amer.alawadhi"
+    }
   ],
   "highlights": [
-    { "value": "+120 ألف", "label": "متابع على كل المنصات" },
-    { "value": "+130 ألف", "label": "مشاهدة شهريًا على يوتيوب" },
-    { "value": "+135 ألف", "label": "مشاهدة شهريًا على إنستغرام" },
-    { "value": "57%", "label": "من جمهور إنستغرام في الخليج، 26% في الإمارات" }
+    {
+      "value": "+120 ألف",
+      "label": "متابع على كل المنصات"
+    },
+    {
+      "value": "+130 ألف",
+      "label": "مشاهدة شهريًا على يوتيوب"
+    },
+    {
+      "value": "+135 ألف",
+      "label": "مشاهدة شهريًا على إنستغرام"
+    },
+    {
+      "value": "57%",
+      "label": "من جمهور إنستغرام في الخليج، 26% في الإمارات"
+    }
   ],
   "services": [
-    { "title": "ريل أو فيديو قصير", "text": "فيديو إعلاني على إنستغرام وتيك توك ويوتيوب شورتس، بأسلوبي المعتاد وبالعربي." },
-    { "title": "مراجعة منتج", "text": "تجربة حقيقية للجهاز مع فيديو ومقال مراجعة على الموقع يبقى في نتائج جوجل." },
-    { "title": "مقال على الموقع", "text": "مقال مخصص في المدونة مع رابط منتجك، ويظهر في صفحة المراجعات." },
-    { "title": "تغطية فعاليات وإطلاقات", "text": "حضور إطلاق منتج أو فعالية في الإمارات وتغطيتها في الستوري والريلز." }
+    {
+      "title": "ريل أو فيديو قصير",
+      "text": "فيديو إعلاني على إنستغرام وتيك توك ويوتيوب شورتس، بأسلوبي المعتاد وبالعربي."
+    },
+    {
+      "title": "مراجعة منتج",
+      "text": "تجربة حقيقية للجهاز مع فيديو ومقال مراجعة على الموقع يبقى في نتائج جوجل."
+    },
+    {
+      "title": "مقال على الموقع",
+      "text": "مقال مخصص في المدونة مع رابط منتجك، ويظهر في صفحة المراجعات."
+    },
+    {
+      "title": "تغطية فعاليات وإطلاقات",
+      "text": "حضور إطلاق منتج أو فعالية في الإمارات وتغطيتها في الستوري والريلز."
+    }
   ],
-  "brands": ["كارفور الإمارات"]
+  "brands": [
+    {
+      "name": "Amazon",
+      "logo": "/images/brands/amazon.svg",
+      "scale": 1.35
+    },
+    {
+      "name": "Samsung",
+      "logo": "/images/brands/samsung.svg"
+    },
+    {
+      "name": "Sony",
+      "logo": "/images/brands/sony.svg"
+    },
+    {
+      "name": "Xiaomi",
+      "logo": "/images/brands/xiaomi.svg",
+      "scale": 1.3
+    },
+    {
+      "name": "ASUS",
+      "logo": "/images/brands/asus.svg"
+    },
+    {
+      "name": "Acer",
+      "logo": "/images/brands/acer.svg"
+    },
+    {
+      "name": "OPPO",
+      "logo": "/images/brands/oppo.svg"
+    },
+    {
+      "name": "TCL"
+    },
+    {
+      "name": "Western Digital",
+      "logo": "/images/brands/western-digital.svg"
+    },
+    {
+      "name": "noon"
+    },
+    {
+      "name": "Carrefour"
+    },
+    {
+      "name": "realme"
+    },
+    {
+      "name": "Anker",
+      "logo": "/images/brands/anker.svg",
+      "scale": 1.2
+    },
+    {
+      "name": "Virgin Mobile",
+      "logo": "/images/brands/virgin.svg",
+      "scale": 1.9
+    },
+    {
+      "name": "42 Abu Dhabi"
+    },
+    {
+      "name": "Ultrahuman"
+    },
+    {
+      "name": "RingConn"
+    },
+    {
+      "name": "Hollyland"
+    },
+    {
+      "name": "Saramonic"
+    },
+    {
+      "name": "SOUNDPEATS"
+    },
+    {
+      "name": "Zekker"
+    }
+  ]
 }

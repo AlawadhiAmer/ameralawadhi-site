@@ -32,7 +32,15 @@ const work = (await getPosts()).slice(0, 3);
     {data.brands.length > 0 && (
       <Fragment>
         <h2 class="section-title">عملت مع</h2>
-        <ul class="chips brands">{data.brands.map((b) => <li><span>{b}</span></li>)}</ul>
+        <ul class="brand-wall" dir="ltr">
+          {data.brands.map((b) => (
+            <li title={b.name}>
+              {b.logo
+                ? <img src={b.logo} alt={b.name} loading="lazy" style={b.scale ? `--s:${b.scale}` : undefined} />
+                : <span class="wordmark">{b.name}</span>}
+            </li>
+          ))}
+        </ul>
       </Fragment>
     )}
 

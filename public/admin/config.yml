@@ -87,4 +87,11 @@ collections:
             fields:
               - { name: title, label: العنوان, widget: string }
               - { name: text, label: الوصف, widget: text }
-          - { name: brands, label: علامات تجارية عملت معها, widget: list, required: false, default: [] }
+          - name: brands
+            label: علامات تجارية عملت معها (بالترتيب من الأهم)
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: الاسم, widget: string }
+              - { name: logo, label: "الشعار (SVG أو PNG شفاف، اختياري)", widget: image, required: false }
+              - { name: scale, label: "حجم الشعار (1 عادي، 1.5 أكبر)", widget: number, value_type: float, required: false }
