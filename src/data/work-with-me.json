@@ -178,7 +178,9 @@
       "name": "Lawaken"
     },
     {
-      "name": "Bugani"
+      "name": "Bugani",
+      "logo": "/images/brands/bugani.png",
+      "scale": 1.5
     },
     {
       "name": "Troops UAE"
