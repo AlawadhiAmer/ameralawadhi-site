@@ -1,0 +1,283 @@
+---
+// The Reviews page, rebuilt from the custom page on the old Wix site.
+// Posts come from src/content/blog; each post's reviewCategory, reviewArt and reviewColor
+// set its card. New posts appear here automatically.
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib';
+import { ART } from '../scripts/reviews-art';
+import { SOCIAL } from '../consts';
+
+const all = await getPosts();
+const posts = all.map((p) => ({
+  t: p.data.title,
+  d: p.data.pubDate,
+  href: `/post/${p.id}/`,
+  art: ART[p.data.reviewArt ?? ''] ?? ART.default,
+  c: p.data.reviewCategory ?? 'مراجعة',
+  bg: p.data.reviewColor ?? '#22313f',
+  img: p.data.cover,
+  views: p.data.views ?? 0,
+}));
+const top = posts.reduce((a, b) => (b.views > a.views ? b : a), posts[0]);
+const latest = posts.slice(0, 8);
+const spots = [[8, 14], [70, 10], [38, 6], [80, 58], [4, 62], [56, 70], [24, 38], [66, 34]];
+const fmt = (d: Date) => d.toLocaleDateString('ar-AE-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
+const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
+---
+<Base title="مراجعات" canonicalPath="/مراجعات/" description="مراجعات عامر العوضي مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء." staticHeader>
+  <Fragment slot="fonts">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  </Fragment>
+  <div class="rv">
+    <section class="hero" id="hero">
+      <div class="tag">مراجعات تقنية بهدوء ووضوح</div>
+      <h1 id="heroTitle">عامر العوضي</h1>
+      <div class="art" id="heroArt" set:html={ART.creator} />
+      <div class="hint">مرّر للأسفل ↓</div>
+    </section>
+
+    <section class="cardscene" id="cardscene">
+      <div class="paper" id="paper">
+        <p>كل فيديو أنشره له قصة. هنا تجد المراجعات مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء.</p>
+      </div>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="head">
+        <h2>أحدث المراجعات</h2>
+        <p>{cats} — من آخر الفيديوهات على الحساب.</p>
+      </div>
+      <div class="track" id="track">
+        {latest.map((p) => (
+          <a class="game" href={p.href}>
+            <div class="box" style={`background:${p.bg};color:var(--gold2)`}>
+              <span class="cat">{p.c}</span>
+              <Fragment set:html={p.art} />
+            </div>
+            <h3>{p.t}</h3>
+            <small>{fmt(p.d)}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="watch" id="watch">
+      <div class="word" id="word">شاهد</div>
+      {latest.map((p, i) => (
+        <div class="chip" style={`inset-inline-start:${spots[i][0]}%;top:${spots[i][1]}%`}>
+          <Fragment set:html={p.art} />
+          <span>{p.c}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="log" id="log">
+      {top && (
+        <div class="feat" id="feat">
+          <div class="d">{fmt(top.d)}</div>
+          <div>
+            <small style="color:var(--gold2)">الأكثر قراءة</small>
+            <h3><a href={top.href} style="text-decoration:none">{top.t}</a></h3>
+          </div>
+        </div>
+      )}
+      <h2>سجل المقالات</h2>
+      <ul class="rows" id="rows">
+        {posts.map((p) => (
+          <li>
+            <span class="d">{fmt(p.d)}</span>
+            <a class="ttl" href={p.href}>
+              {p.img && <img src={p.img} alt="" width="64" height="64" loading="lazy" />}
+              {p.t}
+            </a>
+            <span class="v">{p.c}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="seat" id="seat">
+      <div class="top">
+        <h2>خذ مكانك</h2>
+        <p class="sub">القصة القادمة تبدأ بفيديو.</p>
+        <nav class="tabs">
+          <a href="/">الرئيسية<span>الموقع الكامل</span></a>
+          <a href="/blog/">المدونة<span>كل المقالات</span></a>
+          <a href="/links/">الروابط<span>المنتجات من الفيديوهات</span></a>
+        </nav>
+      </div>
+      <div class="paint" id="paint"><canvas id="cv"></canvas></div>
+      <div class="ph" id="ph">المس الطاولة وحرّك إصبعك لتلوينها</div>
+      <div class="foot">
+        <span dir="ltr">ameralawadhi.ae</span>
+        <span>{SOCIAL.filter((s) => s.label !== 'X').map((s, i) => <>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="me noopener">{s.label}</a></>)}</span>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+.rv{--navy:#11295a;--navy2:#0b1d42;--gold:#d8b25a;--gold2:#f0d48a;--cream:#f5eddc;--ink:#14213d;--muted:#5a6377;background:var(--navy);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.rv *{box-sizing:border-box;min-width:0}
+.rv a{color:inherit}
+.rv h1,.rv h2,.rv h3{font-family:Amiri,serif;margin:0;line-height:1.05;text-wrap:balance}
+.rv .hero{height:100vh;height:100svh;position:relative;overflow:hidden;background:var(--navy);color:var(--cream);display:grid;place-items:center}
+.rv .hero .tag{position:absolute;top:18%;font-size:14px;color:var(--gold2);text-align:center;padding:0 16px}
+.rv .hero h1{font-size:clamp(64px,17vw,260px);font-weight:700;letter-spacing:-.01em;white-space:nowrap;position:relative;z-index:1;text-shadow:0 6px 30px #0006;color:var(--cream)}
+.rv .hero .art{position:absolute;bottom:-14%;width:min(78vw,520px);aspect-ratio:1;color:var(--gold);z-index:2}
+.rv .hero .art svg{width:100%;height:100%;filter:drop-shadow(0 20px 40px #0008)}
+.rv .hint{position:absolute;bottom:20px;font-size:13px;color:var(--gold2);opacity:.8;z-index:3}
+.rv .cardscene{height:100vh;height:100svh;position:relative;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.rv .paper{width:min(70vw,320px);aspect-ratio:3/4;background:var(--cream);border:3px solid var(--gold);border-radius:18px;box-shadow:0 0 0 8px #d8b25a33,0 30px 60px #0007;display:grid;place-items:center;padding:28px;text-align:center;color:var(--ink);will-change:transform}
+.rv .paper p{margin:0;font-size:15px}
+.rv .featured{background:var(--cream);overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.rv .featured .head{padding:clamp(56px,7vh,90px) max(5vw,16px) 8px}
+.rv .featured h2{font-size:clamp(32px,min(11vw,8vh),140px);color:var(--navy)}
+.rv .featured .head p{color:var(--muted);max-width:52ch;margin:.6em 0 0}
+.rv .track{display:flex;gap:clamp(16px,3vw,36px);padding:16px max(5vw,16px) 40px;width:max-content}
+.rv .game{width:min(clamp(180px,30vw,380px),32vh);flex:none;text-decoration:none;color:var(--ink)}
+.rv .box{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 18px 40px #11295a33;transform:perspective(900px) rotateY(-8deg)}
+.rv .box svg{width:70%;height:70%}
+.rv .box .cat{position:absolute;top:12px;inset-inline-start:12px;font-size:12px;background:#fff3;backdrop-filter:blur(4px);padding:3px 10px;border-radius:12px;color:#fff}
+.rv .game h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:17px;line-height:1.4;margin-top:12px;color:var(--navy);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rv .game small{color:var(--muted);font-size:13px}
+.rv .watch{height:100vh;height:100svh;background:var(--cream);position:relative;overflow:hidden;display:grid;place-items:center}
+.rv .watch .word{font-family:Amiri,serif;font-weight:700;font-size:clamp(140px,40vw,520px);line-height:1;color:transparent;-webkit-text-stroke:2px #11295a33}
+.rv .chip{position:absolute;width:clamp(96px,14vw,150px);aspect-ratio:3/4;background:#fffaf0;border:2px solid var(--gold);border-radius:10px;display:grid;place-items:center;text-align:center;padding:10px;font-size:14px;color:var(--navy);box-shadow:0 10px 24px #11295a22}
+.rv .chip svg{width:60%;color:var(--navy)}
+.rv .log{background:var(--cream);padding:clamp(48px,8vw,100px) max(5vw,16px)}
+.rv .log .feat{background:var(--navy);color:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;max-width:1240px;margin:0 auto 48px}
+.rv .log .feat .d{font-family:Amiri,serif;font-size:clamp(40px,8vw,84px);line-height:1;color:var(--gold2)}
+.rv .log .feat h3{font-size:clamp(22px,3vw,32px);color:var(--cream)}
+.rv .log h2{font-size:clamp(36px,6vw,56px);color:var(--navy);max-width:1240px;margin:0 auto 12px}
+.rv .rows{max-width:1240px;margin:0 auto;list-style:none;padding:0}
+.rv .rows li{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid #11295a22;align-items:baseline}
+.rv .rows .d{font-family:Amiri,serif;font-size:20px;color:var(--navy);white-space:nowrap}
+.rv .rows a{text-decoration:none;font-weight:500}
+.rv .rows .ttl{display:flex;align-items:center;gap:14px}
+.rv .rows .ttl img{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;border:2px solid var(--gold);box-shadow:0 6px 14px #11295a22;margin:0}
+.rv .rows a:hover{color:#a07a1c}
+.rv .rows .v{font-size:13px;color:var(--muted);white-space:nowrap}
+.rv .seat{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.rv .seat .top{padding:clamp(40px,6vw,72px) max(5vw,16px) 0;position:relative;z-index:2}
+.rv .seat h2{font-size:clamp(48px,9vw,110px);color:var(--cream)}
+.rv .seat .sub{color:var(--gold2);margin:.3em 0 24px}
+.rv .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px}
+.rv .tabs a{background:var(--cream);color:var(--navy);text-decoration:none;padding:14px;border-radius:6px;font-weight:600;min-height:44px}
+.rv .tabs a span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rv .paint{position:relative;height:min(70vh,620px);margin-top:12px;touch-action:pan-y}
+.rv .paint canvas{position:absolute;inset:0;width:100%;height:100%}
+.rv .seat .foot{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px) 24px;font-size:13px;color:#c9d3ea}
+.rv .seat .foot a{color:#c9d3ea}
+.rv .seat .ph{position:absolute;bottom:48px;inset-inline:0;text-align:center;font-size:13px;color:var(--gold2);z-index:2;pointer-events:none}
+@media(max-width:600px){.rv .rows .ttl img{width:52px;height:52px}.rv .rows li{grid-template-columns:minmax(0,1fr) auto}.rv .rows .d{grid-column:1/-1;font-size:17px}.rv .log .feat{grid-template-columns:1fr}.rv .tabs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv .box{transform:none}}
+@media(max-height:760px){.rv .featured .head p{display:none}.rv .featured .head{padding-top:48px}.rv .box{aspect-ratio:1}.rv .game{width:min(60vw,30vh)}.rv .game h3{font-size:15px}}
+</style>
+
+<script>
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  const h = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=150%', scrub: 1, pin: true } });
+  h.from('#heroArt', { yPercent: 40, scale: 0.7, ease: 'none' }, 0)
+    .to('#heroTitle', { scale: 1.25, ease: 'none' }, 0)
+    .to('#heroArt', { yPercent: -40, scale: 4, ease: 'power1.in' }, 0.5)
+    .to('#heroTitle', { opacity: 0, scale: 2.2, ease: 'power1.in' }, 0.5)
+    .to('.rv .hero .tag,.rv .hint', { opacity: 0 }, 0);
+  const paper = document.getElementById('paper')!;
+  const c = gsap.timeline({ scrollTrigger: { trigger: '#cardscene', start: 'top top', end: '+=130%', scrub: 1, pin: true } });
+  c.from('#paper', { yPercent: 70, scale: 0.6, ease: 'none', duration: 0.4 })
+    .to('#paper p', { opacity: 0, duration: 0.15 })
+    .to('#paper', { scale: () => Math.max(innerWidth / paper.offsetWidth, innerHeight / paper.offsetHeight) * 1.15, borderRadius: 0, borderColor: '#f5eddc', ease: 'power2.in', duration: 0.45 });
+  const track = document.getElementById('track')!;
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  gsap.from('.rv .featured h2', { yPercent: 60, opacity: 0, scrollTrigger: { trigger: '#featured', start: 'top 80%', end: 'top 30%', scrub: 1 } });
+  // RTL: the track overflows to the left, so it moves right as you scroll.
+  gsap.to(track, { x: () => dist(), ease: 'none', scrollTrigger: { trigger: '#featured', start: 'top top', end: () => '+=' + (dist() + innerHeight * 0.4), scrub: 1, pin: true, invalidateOnRefresh: true } });
+  gsap.utils.toArray<Element>('.rv .box svg').forEach((s) => gsap.fromTo(s, { xPercent: -12 }, { xPercent: 12, ease: 'none', scrollTrigger: { trigger: '#featured', start: 'top top', end: () => '+=' + dist(), scrub: true } }));
+  const w = gsap.timeline({ scrollTrigger: { trigger: '#watch', start: 'top top', end: '+=120%', scrub: 1, pin: true } });
+  w.from('#word', { scale: 0.6, opacity: 0, duration: 0.3 })
+    .from('.rv .chip', { y: () => innerHeight * 0.9, rotate: () => gsap.utils.random(-30, 30), opacity: 0, stagger: 0.06, duration: 0.5 }, 0.1)
+    .to('.rv .chip', { rotate: () => gsap.utils.random(-6, 6), duration: 0.2 });
+  gsap.from('#feat', { y: 60, opacity: 0, scrollTrigger: { trigger: '#feat', start: 'top 85%', end: 'top 50%', scrub: 1 } });
+  gsap.utils.toArray<Element>('.rv .rows li').forEach((li) => gsap.from(li, { x: -60, opacity: 0, scrollTrigger: { trigger: li, start: 'top 92%', end: 'top 70%', scrub: 1 } }));
+  gsap.from('.rv .seat h2', { y: 80, opacity: 0, scrollTrigger: { trigger: '#seat', start: 'top 80%', end: 'top 40%', scrub: 1 } });
+}
+
+// "Paint the table" scene at the bottom.
+const scene = (gold: boolean) => {
+  const L = gold ? '#0b1d42' : '#5d7cc0', F = gold ? '#d8b25a' : 'none', F2 = gold ? '#f0d48a' : 'none', sw = gold ? 2.5 : 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="W" height="H" preserveAspectRatio="xMidYMax slice" fill="${F}" stroke="${L}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none" stroke="${gold ? '#d8b25a' : '#3b5a9c'}">${[150, 300, 700, 850].map((x) => `<path d="M${x - 40} 300v-120q40-30 80 0v120M${x - 40} 220h80M${x - 40} 250h80"/>`).join('')}</g>
+<ellipse cx="500" cy="400" rx="430" ry="140" fill="${gold ? '#c79c3f' : 'none'}"/>
+<ellipse cx="500" cy="390" rx="400" ry="122" fill="${F}"/>
+<path d="M220 520v40M780 520v40M500 540v20" fill="none"/>
+<rect x="390" y="300" width="220" height="130" rx="6" fill="${F2}" transform="skewX(-12)"/>
+${Array.from({ length: 7 }, (_, i) => `<path d="M${330 + i * 30} 305l-28 120" fill="none"/>`).join('')}
+<path d="M330 340h220M322 375h220M314 410h220" fill="none"/>
+<rect x="640" y="330" width="120" height="70" rx="8" fill="${F2}" transform="rotate(-10 700 365)"/>
+<path d="M660 338l-6 54" fill="none" transform="rotate(-10 700 365)"/>
+<rect x="200" y="350" width="70" height="110" rx="10" fill="${F2}" transform="rotate(22 235 405)"/>
+<rect x="208" y="362" width="54" height="80" rx="3" fill="none" transform="rotate(22 235 405)"/>
+<rect x="780" y="380" width="56" height="30" rx="15" fill="${F2}"/>
+<path d="M300 300q0-26 26-26h40q26 0 26 26M300 300h92" fill="none"/>
+<rect x="560" y="440" width="90" height="34" rx="17" fill="${F2}"/>
+<circle cx="420" cy="470" r="12" fill="${F2}"/><circle cx="455" cy="478" r="12" fill="${F2}"/>
+</svg>`;
+};
+const cv = document.getElementById('cv') as HTMLCanvasElement;
+const ctx = cv.getContext('2d')!;
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d')!;
+const layer = document.createElement('canvas'), lctx = layer.getContext('2d')!;
+let blue: HTMLImageElement | null = null, goldImg: HTMLImageElement | null = null, dpr = 1;
+const toImg = (s: string) => new Promise<HTMLImageElement>((r) => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); });
+async function size() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  const old = document.createElement('canvas'); old.width = mask.width; old.height = mask.height; if (mask.width) old.getContext('2d')!.drawImage(mask, 0, 0);
+  for (const c of [cv, mask, layer]) { c.width = w * dpr; c.height = h * dpr; }
+  if (old.width) mctx.drawImage(old, 0, 0, mask.width, mask.height);
+  const fill = (s: string) => s.replace('width="W"', `width="${w * dpr}"`).replace('height="H"', `height="${h * dpr}"`);
+  [blue, goldImg] = await Promise.all([toImg(fill(scene(false))), toImg(fill(scene(true)))]);
+  draw();
+}
+function draw() {
+  if (!blue || !goldImg) return;
+  ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(blue, 0, 0);
+  lctx.globalCompositeOperation = 'source-over'; lctx.clearRect(0, 0, layer.width, layer.height);
+  lctx.drawImage(mask, 0, 0); lctx.globalCompositeOperation = 'source-in'; lctx.drawImage(goldImg, 0, 0);
+  ctx.drawImage(layer, 0, 0);
+}
+function dab(x: number, y: number) {
+  const r = 60 * dpr, g = mctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.6, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  mctx.fillStyle = g; mctx.beginPath(); mctx.arc(x, y, r, 0, 7); mctx.fill();
+}
+let last: [number, number] | null = null, raf = 0;
+const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+function paintAt(e: PointerEvent) {
+  const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * dpr, y = (e.clientY - b.top) * dpr;
+  if (last) { const dx = x - last[0], dy = y - last[1], n = Math.ceil(Math.hypot(dx, dy) / (20 * dpr)); for (let i = 1; i <= n; i++) dab(last[0] + dx * i / n, last[1] + dy * i / n); } else dab(x, y);
+  last = [x, y]; queue(); (document.getElementById('ph') as HTMLElement).style.opacity = '0';
+}
+const paint = document.getElementById('paint')!;
+paint.addEventListener('pointermove', paintAt);
+paint.addEventListener('pointerdown', (e) => { last = null; paintAt(e); });
+paint.addEventListener('pointerleave', () => { last = null; });
+const ro = new ResizeObserver(() => size()); ro.observe(cv);
+let played = false;
+const io = new IntersectionObserver((es) => {
+  if (es[0].isIntersecting && !played && blue) {
+    played = true; let t = 0; const w = cv.width, h = cv.height;
+    const step = () => { t += 0.02; const x = w * (0.15 + 0.7 * t), y = h * (0.62 + 0.12 * Math.sin(t * 9)); dab(x, y); queue(); if (t < 1) requestAnimationFrame(step); };
+    step();
+  }
+}, { threshold: 0.5 });
+io.observe(paint);
+</script>

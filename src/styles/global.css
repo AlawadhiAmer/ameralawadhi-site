@@ -33,6 +33,7 @@ h1, h2, h3, h4 { color: var(--champagne); line-height: 1.5; font-weight: 800; }
 .skip:focus { inset-inline-start: 12px; top: 12px; background: var(--rose); color: var(--midnight); padding: 6px 12px; z-index: 10; }
 
 /* header */
+.site-header.is-static { position: static; }
 .site-header { background: var(--midnight); border-bottom: 1px solid var(--grid); position: sticky; top: 0; z-index: 5; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand small { display: block; font-size: .72rem; font-weight: 400; color: var(--glow); text-shadow: none; line-height: 1.2; }

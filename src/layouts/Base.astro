@@ -15,8 +15,9 @@ interface Props {
   type?: 'website' | 'article';
   keywords?: string[];
   canonicalPath?: string;
+  staticHeader?: boolean;
 }
-const { title, description = SITE_DESCRIPTION, image, type = 'website', keywords = [], canonicalPath } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image, type = 'website', keywords = [], canonicalPath, staticHeader = false } = Astro.props;
 const fullTitle = title ? (title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}`) : SITE_TITLE;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -41,6 +42,7 @@ const nav = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="fonts" />
     <meta name="theme-color" content="#05122B" />
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content="ar_AE" />
@@ -63,7 +65,7 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-    <header class="site-header">
+    <header class:list={["site-header", { "is-static": staticHeader }]}>
       <div class="wrap">
         <a class="brand" href="/">{BRAND}<small>{TAGLINE}</small></a>
         <nav class="nav" aria-label="القائمة الرئيسية">

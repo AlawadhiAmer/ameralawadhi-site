@@ -19,6 +19,12 @@ const blog = defineCollection({
     minutesToRead: z.number().optional(),
     draft: z.boolean().default(false),
     wixId: z.string().optional(),
+    // Reviews page (/مراجعات): card label, drawing and colour. All optional.
+    reviewCategory: z.string().optional(),
+    reviewArt: z.string().optional(),
+    reviewColor: z.string().optional(),
+    // View count carried over from Wix; used to pick the "most read" post.
+    views: z.number().default(0),
   }),
 });
 

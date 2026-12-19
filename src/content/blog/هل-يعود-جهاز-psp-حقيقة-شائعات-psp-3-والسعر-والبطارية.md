@@ -10,6 +10,10 @@ tags: []
 keywords: ["PSP 3"]
 minutesToRead: 4
 wixId: "2c4442a1-b750-41ec-b2de-79fd9b86bf04"
+reviewCategory: "ألعاب"
+reviewArt: "psp"
+reviewColor: "#b0412e"
+views: 0
 ---
 قبل Steam Deck وROG Ally وPlayStation Portal، كان عندنا جهاز ترك بصمة كبيرة في عالم الألعاب المحمولة: الأسطورة Sony PSP. وبعد سنوات من غيابه عن الأسواق، عادت أحاديث اللاعبين عن احتمال تطوير جهاز محمول جديد من بلايستيشن، وأطلق البعض عليه اسم PSP 3. فهل فعلاً راح يرجع الـ PSP؟
 

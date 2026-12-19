@@ -10,6 +10,10 @@ tags: ["AI-Powered PDF Tools","UPDF Features","PDF Editing for Arabic Users"]
 keywords: ["برنامج UPDF"]
 minutesToRead: 2
 wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
+reviewCategory: "برامج"
+reviewArt: "pdf"
+reviewColor: "#a3322d"
+views: 9
 ---
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/UNmRw4uP1Og" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 

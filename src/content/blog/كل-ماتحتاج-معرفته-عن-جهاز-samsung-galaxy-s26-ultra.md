@@ -10,6 +10,10 @@ tags: ["Samsung Galaxy S26 Ultra Features","Advanced Smartphone Technology","AI-
 keywords: ["Samsung Galaxy S26 Ultra"]
 minutesToRead: 3
 wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
+reviewCategory: "هواتف"
+reviewArt: "phone"
+reviewColor: "#22313f"
+views: 35
 ---
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/6XxSUsblulo" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 

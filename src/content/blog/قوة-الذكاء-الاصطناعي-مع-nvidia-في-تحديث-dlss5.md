@@ -10,6 +10,10 @@ tags: ["DLSS 5 Features","AI in Gaming","Graphics Technology","Neural Rendering"
 keywords: ["DLSS 5"]
 minutesToRead: 2
 wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
+reviewCategory: "ألعاب PC"
+reviewArt: "chip"
+reviewColor: "#3d6b1f"
+views: 8
 ---
 في خطوة تُعد من أكبر التحولات في عالم الألعاب والرسوميات، أعلنت شركة NVIDIA مؤخرًا عن الجيل الجديد من تقنيتها الشهيرة DLSS، وهو **DLSS 5**، وذلك خلال مؤتمرها السنوي. هذه النسخة لا تُعتبر مجرد تحديث، بل نقلة نوعية قد تغيّر طريقة عرض الألعاب بالكامل. تابع القرائة لمعرفة المزيد.
 

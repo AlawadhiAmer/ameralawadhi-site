@@ -10,6 +10,10 @@ tags: ["UGREEN"]
 keywords: ["UGREEN ClipBuds Pro 2","سماعات يوغرين","سماعات مفتوحة"]
 minutesToRead: 3
 wixId: "c90356aa-ccde-451c-a02a-3dcaa843ad25"
+reviewCategory: "سماعات"
+reviewArt: "earbuds"
+reviewColor: "#1d4e89"
+views: 3
 ---
 لو تبي سماعات تلبسها من دون ما تدخل داخل الأذن، UGREEN ClipBuds Pro 2 تقدم تصميم المشبك المفتوح، مع تركيز على المكالمات وميزات الذكاء الاصطناعي عبر التطبيق. في هذا المقال جمعت لكم أهم التفاصيل، ومعها الفيديو وصور من التصوير توضح شكل السماعات وطريقة لبسها.
 
