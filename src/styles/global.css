@@ -132,5 +132,6 @@ form.contact button:hover { background: var(--champagne); }
 .brand-wall li:hover { opacity: 1; }
 .brand-wall img { height: calc(24px * var(--s, 1)); width: auto; max-width: 120px; object-fit: contain; filter: brightness(0) invert(1); }
 .brand-wall .wordmark { font-family: system-ui, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; color: #fff; white-space: nowrap; }
+@media (min-width: 900px) { .brand-wall { grid-template-columns: repeat(5, 1fr); } }
 @media (max-width: 600px) { .brand-wall { grid-template-columns: repeat(3, 1fr); gap: 22px 12px; padding: 20px 12px; } .brand-wall img { max-width: 84px; height: calc(18px * var(--s, 1)); } .brand-wall .wordmark { font-size: .9rem; } }
 form.contact select { font: inherit; font-size: 16px; color: var(--text); background: var(--ocean); border: 1px solid var(--grid); border-radius: 10px; padding: 10px 12px; }
