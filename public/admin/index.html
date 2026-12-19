@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>محرر المقالات | عامر العوضي</title>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // YouTube button in the editor: paste a YouTube or Shorts link, get the embed the site uses.
+    CMS.registerEditorComponent({
+      id: 'youtube',
+      label: 'فيديو يوتيوب',
+      fields: [{ name: 'url', label: 'رابط يوتيوب', widget: 'string' }],
+      pattern: /^<div class="video-embed"><iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})"[^>]*><\/iframe><\/div>$/ms,
+      fromBlock: (m) => ({ url: 'https://www.youtube.com/shorts/' + m[1] }),
+      toBlock: (d) => {
+        const id = ((d.url || '').match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1] || '';
+        return `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      },
+      toPreview: (d) => `<p>▶ ${d.url || ''}</p>`,
+    });
+  </script>
+</body>
+</html>

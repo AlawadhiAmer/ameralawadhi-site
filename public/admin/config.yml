@@ -1,0 +1,40 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ar
+site_url: https://www.ameralawadhi.ae
+display_url: https://www.ameralawadhi.ae
+logo_url: /favicon.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog
+    label: المقالات
+    label_singular: مقال
+    folder: src/content/blog
+    create: true
+    extension: md
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    sortable_fields: [pubDate, title]
+    summary: "{{title}} — {{pubDate | date('YYYY-MM-DD')}}"
+    preview_path: "post/{{fields.slug}}"
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - name: slug
+        label: رابط المقال (بالإنجليزي)
+        widget: string
+        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط، مثل iphone-17-review. يصير رابط المقال /post/iphone-17-review"
+        pattern: ["^[^\\s/?#A-Z]+$", "بدون مسافات أو حروف كبيرة، استخدم الشرطة - بين الكلمات"]
+      - { name: description, label: وصف قصير (يظهر في جوجل), widget: text }
+      - { name: pubDate, label: تاريخ النشر, widget: datetime }
+      - { name: cover, label: صورة الغلاف, widget: image, required: false }
+      - { name: categories, label: التصنيفات, widget: list, required: false, default: [] }
+      - { name: tags, label: الوسوم, widget: list, required: false, default: [] }
+      - { name: keywords, label: كلمات مفتاحية (SEO), widget: list, required: false, default: [] }
+      - { name: minutesToRead, label: دقائق القراءة, widget: number, value_type: int, required: false, default: 3 }
+      - { name: draft, label: مسودة (لا تظهر في الموقع), widget: boolean, default: false, required: false }
+      - { name: body, label: نص المقال, widget: markdown }
