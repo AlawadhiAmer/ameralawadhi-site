@@ -1,19 +1,31 @@
 ---
 title: "روبوتات بودو في جيتكس 2026: جولتي في جناح PUDU Robotics"
-slug: "pudu-robotics-gitex-2026-arabic"
-description: "تعرّف على روبوتات بودو في جيتكس 2026: BellaBot وروبوتات التنظيف CC1 Pro وET1 وT600 بحمولة 600 كيلو وD7 وD5 وD9، مع فيديو عامر العوضي."
-seoTitle: "روبوتات بودو في جيتكس 2026: جولة في جناح PUDU Robotics | عامر العوضي"
-pubDate: 2026-12-24T14:00:00Z
-cover: "/images/pudu-robotics-gitex-2026-arabic/cover.jpg"
-coverAlt: "عامر العوضي في جناح بودو روبوتكس في جيتكس 2026 بجانب ذراع روبوت D7"
-categories: ["technology"]
-tags: ["PUDU", "روبوتات", "جيتكس", "GITEX 2026"]
-keywords: ["روبوتات بودو", "PUDU Robotics", "جيتكس 2026", "BellaBot", "روبوت كلب D5", "روبوت بشري D9"]
+slug: pudu-robotics-gitex-2026-arabic
+description: "تعرّف على روبوتات بودو في جيتكس 2026: BellaBot وروبوتات التنظيف
+  CC1 Pro وET1 وT600 بحمولة 600 كيلو وD7 وD5 وD9، مع فيديو عامر العوضي."
+pubDate: 2026-12-24T14:00:00.000Z
+cover: ""
+categories:
+  - technology
+tags:
+  - PUDU
+  - روبوتات
+  - جيتكس
+  - GITEX 2026
+keywords:
+  - روبوتات بودو
+  - PUDU Robotics
+  - جيتكس 2026
+  - BellaBot
+  - روبوت كلب D5
+  - روبوت بشري D9
 minutesToRead: 5
-draft: true
-reviewCategory: "روبوتات"
-reviewArt: "chip"
+reviewCategory: روبوتات
+reviewArt: chip
 reviewColor: "#1f5fbf"
+draft: true
+coverAlt: عامر العوضي في جناح بودو روبوتكس في جيتكس 2026 بجانب ذراع روبوت D7
+seoTitle: "روبوتات بودو في جيتكس 2026: جولة في جناح PUDU Robotics | عامر العوضي"
 ---
 لو تبي تعرف كيف ممكن يكون شكل المطاعم والمولات والمستودعات في السنوات الجاية، هذا المقال لك. زرت جناح PUDU Robotics في جيتكس جلوبال 2026 في إكسبو سيتي دبي، وشفت روبوتات حقيقية تستقبل الزوار، وتنظّف الأرضية، وتشيل الأوزان، وتمشي على أربع أرجل.
 
