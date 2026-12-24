@@ -2,6 +2,8 @@ backend:
   name: git-gateway
   branch: main
 
+publish_mode: editorial_workflow
+
 locale: ar
 site_url: https://www.ameralawadhi.ae
 display_url: https://www.ameralawadhi.ae
