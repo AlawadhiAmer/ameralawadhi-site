@@ -4,7 +4,7 @@ import PostCard from '../../components/PostCard.astro';
 import { getPosts } from '../../lib';
 const posts = await getPosts();
 ---
-<Base title="المدونة" description="كل مقالات عامر العوضي: مراجعات أجهزة وسيارات وعروض في الإمارات.">
+<Base alternate="/en/blog/" title="المدونة" description="كل مقالات عامر العوضي: مراجعات أجهزة وسيارات وعروض في الإمارات.">
   <section class="wrap">
     <h1 class="section-title" style="font-size:2rem;margin-top:48px">المدونة</h1>
     <div class="grid">

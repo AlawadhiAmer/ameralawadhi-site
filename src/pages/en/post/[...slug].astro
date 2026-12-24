@@ -1,0 +1,46 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getPosts, formatDate, readTime, translationUrl } from '../../../lib';
+import { SITE_TITLE_EN } from '../../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const path = `/en/post/${post.id}/`;
+const url = new URL(path, Astro.site).href;
+const alternate = await translationUrl(post);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  image: d.cover ? [d.cover] : undefined,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  inLanguage: 'en',
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: SITE_TITLE_EN, url: Astro.site?.href },
+  keywords: d.keywords.length ? d.keywords.join(', ') : undefined,
+};
+---
+<Base lang="en" title={d.seoTitle ?? d.title} description={d.description} image={d.cover} type="article" keywords={d.keywords} canonicalPath={path} alternate={alternate}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.pubDate.toISOString()} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <article>
+    <header class="post-head">
+      <span class="meta"><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate, 'en')}</time>{readTime(d.minutesToRead, 'en')}</span>
+      <h1>{d.title}</h1>
+      {alternate && <p class="meta"><a href={alternate} lang="ar" hreflang="ar">اقرأ المقال بالعربي</a></p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

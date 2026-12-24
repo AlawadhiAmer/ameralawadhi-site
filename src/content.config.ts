@@ -18,6 +18,10 @@ const blog = defineCollection({
     keywords: z.array(z.string()).default([]),
     minutesToRead: z.number().optional(),
     draft: z.boolean().default(false),
+    // Language of the post: Arabic posts live at /post/<slug>, English ones at /en/post/<slug>.
+    lang: z.enum(['ar', 'en']).default('ar'),
+    // Slug (file name) of the same post in the other language, for the language switch.
+    translation: z.string().optional(),
     wixId: z.string().optional(),
     // Reviews page (/مراجعات): card label, drawing and colour. All optional.
     reviewCategory: z.string().optional(),

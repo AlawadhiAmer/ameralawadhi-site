@@ -1,0 +1,20 @@
+{
+  "updated": "December 2026",
+  "followers": {
+    "TikTok": "62K",
+    "YouTube": "32K",
+    "Instagram": "25K"
+  },
+  "highlights": [
+    { "value": "120K+", "label": "followers across all platforms" },
+    { "value": "130K+", "label": "monthly views on YouTube" },
+    { "value": "135K+", "label": "monthly views on Instagram" },
+    { "value": "57%", "label": "of the Instagram audience in the GCC, 26% in the UAE" }
+  ],
+  "services": [
+    { "title": "Reel or short video", "text": "A sponsored video for Instagram, TikTok and YouTube Shorts, in my usual style and in Arabic." },
+    { "title": "Product review", "text": "Real hands-on time with the product, with a video and a review post on the website that stays in Google results." },
+    { "title": "Website post", "text": "A dedicated blog post with a link to your product, also shown on the reviews page." },
+    { "title": "Events and launches", "text": "Attending a product launch or event in the UAE and covering it in stories and reels." }
+  ]
+}

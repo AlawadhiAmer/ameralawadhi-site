@@ -136,3 +136,9 @@ form.contact button:hover { background: var(--champagne); }
 @media (min-width: 900px) { .brand-wall { --cols: 6; } }
 @media (max-width: 600px) { .brand-wall { --cols: 3; --gx: 12px; gap: 22px 12px; padding: 20px 12px; } .brand-wall img { max-width: 84px; height: calc(18px * var(--s, 1)); } .brand-wall .wordmark { font-size: .85rem; white-space: normal; line-height: 1.2; } }
 form.contact select { font: inherit; font-size: 16px; color: var(--text); background: var(--ocean); border: 1px solid var(--grid); border-radius: 10px; padding: 10px 12px; }
+
+/* English pages */
+html[lang="en"] body { line-height: 1.7; }
+.nav .lang-switch { color: var(--champagne); border: 1px solid var(--grid); border-radius: 999px; padding: 0 12px; }
+.nav .lang-switch:hover { border-color: var(--rose); }
+.more { margin: -32px 0 56px; }

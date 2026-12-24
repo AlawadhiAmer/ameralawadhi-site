@@ -24,6 +24,7 @@ reviewCategory: روبوتات
 reviewArt: chip
 reviewColor: "#1f5fbf"
 draft: false
+translation: pudu-robotics-gitex-2026
 coverAlt: عامر العوضي في جناح بودو روبوتكس في جيتكس 2026 بجانب ذراع روبوت D7
 seoTitle: "روبوتات بودو في جيتكس 2026: جولة في جناح PUDU Robotics | عامر العوضي"
 ---

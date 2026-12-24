@@ -2,6 +2,12 @@ export const SITE_TITLE = 'عامر العوضي';
 export const BRAND = 'ع.العوضي';
 export const TAGLINE = 'اخبار تقنيه';
 export const SITE_DESCRIPTION = 'أخبار التكنولوجيا ومراجعات الأجهزة بالعربي من دبي: هواتف، أجهزة ذكية، ذكاء اصطناعي، ألعاب وسيارات، مع فيديوهات عامر العوضي.';
+// English side of the site (/en/).
+export const SITE_TITLE_EN = 'Amer Alawadhi';
+export const BRAND_EN = 'A.Alawadhi';
+export const TAGLINE_EN = 'Tech news';
+export const SITE_DESCRIPTION_EN = 'Tech news and gadget reviews from Dubai, UAE: phones, smart devices, AI, gaming and cars, with videos by Amer Alawadhi.';
+
 export const EMAIL = 'Alawadhi.amer@gmail.com';
 export const SOCIAL = [
   { name: 'إنستغرام', label: 'Instagram', url: 'https://www.instagram.com/amer.alawadhi' },

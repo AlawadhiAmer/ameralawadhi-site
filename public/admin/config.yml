@@ -58,6 +58,15 @@ collections:
           - { label: عام, value: default }
       - { name: reviewColor, label: "صفحة المراجعات: لون البطاقة", widget: color, required: false }
       - { name: draft, label: مسودة (لا تظهر في الموقع), widget: boolean, default: false, required: false }
+      - name: lang
+        label: لغة المقال
+        widget: select
+        default: ar
+        required: false
+        options:
+          - { label: العربية, value: ar }
+          - { label: English, value: en }
+      - { name: translation, label: "رابط نفس المقال باللغة الثانية (اختياري، مثل pudu-robotics-gitex-2026)", widget: string, required: false }
       - { name: body, label: نص المقال, widget: markdown }
 
   - name: pages

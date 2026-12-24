@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL, SOCIAL } from '../../consts';
+---
+<Base lang="en" alternate="/contact/" title="Contact" description="For collaborations or questions, contact Amer Alawadhi.">
+  <section class="page">
+    <h1>Contact</h1>
+    <p>Dubai, United Arab Emirates<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <ul class="chips">
+      {SOCIAL.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)}
+    </ul>
+    <p>For brands: see the <a href="/en/work-with-me/">Work with me</a> page for numbers and types of collaboration.</p>
+    <h2>Send a message</h2>
+    <p>For collaborations or questions, fill in the form and I will get back to you as soon as I can.</p>
+    <!-- Same Netlify form as the Arabic page, so all messages land in one place. -->
+    <form class="contact" name="contact" method="POST" action="/en/contact/thanks/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Leave this field empty <input name="company" /></label></p>
+      <div class="row">
+        <label>First name <input name="first-name" autocomplete="given-name" required /></label>
+        <label>Last name <input name="last-name" autocomplete="family-name" /></label>
+      </div>
+      <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+      <label>Subject <input name="subject" /></label>
+      <label>Message <textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</Base>

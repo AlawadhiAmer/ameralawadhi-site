@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib';
+import { EMAIL, SOCIAL } from '../../consts';
+// Platform links and brand logos come from the Arabic data file (edited in the CMS);
+// the English wording and numbers come from work-with-me.en.json.
+import data from '../../data/work-with-me.json';
+import en from '../../data/work-with-me.en.json';
+const enPosts = await getPosts('en');
+const work = (enPosts.length >= 3 ? enPosts : [...enPosts, ...(await getPosts('ar'))]).slice(0, 3);
+const platforms = data.platforms.map((p) => {
+  const label = SOCIAL.find((s) => s.url === p.url)?.label ?? p.name;
+  return { ...p, label, followers: (en.followers as Record<string, string>)[label] ?? p.followers };
+});
+---
+<Base lang="en" alternate="/work-with-me/" title="Work with me" description="For brands: sponsored content with Amer Alawadhi on Instagram, TikTok, YouTube and the website. Audience numbers, services and how to get in touch.">
+  <section class="hero wrap">
+    <h1>Work with me</h1>
+    <p>I share tech news and gadget reviews in Arabic from Dubai. If you have a product or an offer for a tech audience in the UAE and the GCC, let's work together.</p>
+  </section>
+
+  <section class="wrap wwm">
+    <h2 class="section-title">Numbers</h2>
+    <div class="stats">
+      {en.highlights.map((h) => <div class="stat"><strong>{h.value}</strong><span>{h.label}</span></div>)}
+    </div>
+    <ul class="platforms">
+      {platforms.map((p) => (
+        <li><a href={p.url} rel="me noopener" target="_blank"><b>{p.label}</b><span>{p.handle}</span><strong>{p.followers}</strong><small>followers</small></a></li>
+      ))}
+    </ul>
+    <p class="meta">Numbers last updated: {en.updated}.</p>
+
+    <h2 class="section-title">What I offer</h2>
+    <div class="services">
+      {en.services.map((s) => <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+    </div>
+
+    {data.brands.length > 0 && (
+      <Fragment>
+        <h2 class="section-title">Brands I have worked with</h2>
+        <ul class="brand-wall">
+          {data.brands.map((b) => (
+            <li title={b.name}>
+              {b.logo
+                ? <img src={b.logo} alt={b.name} loading="lazy" style={b.scale ? `--s:${b.scale}` : undefined} />
+                : <span class="wordmark">{b.name}</span>}
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    )}
+
+    <h2 class="section-title">Recent work</h2>
+    <div class="grid">
+      {work.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="page" id="enquiry">
+    <h2>Request a collaboration</h2>
+    <p>Fill in the form and I will reply within two days, or email me directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    <!-- Same Netlify form as the Arabic page, so all requests land in one place. -->
+    <form class="contact" name="work-with-me" method="POST" action="/en/contact/thanks/" data-netlify="true" netlify-honeypot="company-url">
+      <input type="hidden" name="form-name" value="work-with-me" />
+      <p hidden><label>Leave this field empty <input name="company-url" /></label></p>
+      <div class="row">
+        <label>Name <input name="name" autocomplete="name" required /></label>
+        <label>Company or brand <input name="brand" autocomplete="organization" required /></label>
+      </div>
+      <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+      <label>Type of collaboration
+        <select name="type">
+          {en.services.map((s) => <option>{s.title}</option>)}
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Approximate budget (optional) <input name="budget" /></label>
+      <label>Campaign details <textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">Send request</button>
+    </form>
+  </section>
+</Base>

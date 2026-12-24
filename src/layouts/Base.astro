@@ -6,7 +6,7 @@ import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/almarai/latin-800.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID, SITE_TITLE_EN, SITE_DESCRIPTION_EN, BRAND_EN, TAGLINE_EN } from '../consts';
 
 interface Props {
   title?: string;
@@ -16,23 +16,42 @@ interface Props {
   keywords?: string[];
   canonicalPath?: string;
   staticHeader?: boolean;
+  /** Page language. Arabic (right to left) unless set to 'en'. */
+  lang?: 'ar' | 'en';
+  /** Address of this same page in the other language, if it has one. */
+  alternate?: string;
 }
-const { title, description = SITE_DESCRIPTION, image, type = 'website', keywords = [], canonicalPath, staticHeader = false } = Astro.props;
-const fullTitle = title ? (title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}`) : SITE_TITLE;
+const { lang = 'ar', title, image, type = 'website', keywords = [], canonicalPath, staticHeader = false, alternate } = Astro.props;
+const en = lang === 'en';
+const siteTitle = en ? SITE_TITLE_EN : SITE_TITLE;
+const description = Astro.props.description ?? (en ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION);
+const fullTitle = title ? (title.includes(siteTitle) ? title : `${title} | ${siteTitle}`) : siteTitle;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
-const nav = [
-  { href: '/', label: 'الرئيسية' },
-  { href: '/مراجعات/', label: 'مراجعات' },
-  { href: '/links/', label: 'الروابط' },
-  { href: '/blog/', label: 'المدونة' },
-  { href: '/about/', label: 'نبذة عني' },
-  { href: '/work-with-me/', label: 'اعمل معي' },
-  { href: '/contact/', label: 'تواصل معي' },
-];
+const home = en ? '/en/' : '/';
+const nav = en
+  ? [
+      { href: '/en/', label: 'Home' },
+      { href: '/en/blog/', label: 'Blog' },
+      { href: '/en/about/', label: 'About' },
+      { href: '/en/work-with-me/', label: 'Work with me' },
+      { href: '/en/contact/', label: 'Contact' },
+    ]
+  : [
+      { href: '/', label: 'الرئيسية' },
+      { href: '/مراجعات/', label: 'مراجعات' },
+      { href: '/links/', label: 'الروابط' },
+      { href: '/blog/', label: 'المدونة' },
+      { href: '/about/', label: 'نبذة عني' },
+      { href: '/work-with-me/', label: 'اعمل معي' },
+      { href: '/contact/', label: 'تواصل معي' },
+    ];
+// Language switch: the same page in the other language, or that language's home page.
+const switchHref = alternate ?? (en ? '/' : '/en/');
+const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
 ---
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang={lang} dir={en ? "ltr" : "rtl"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,12 +60,18 @@ const nav = [
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    {!en && <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />}
+    {altUrl && (
+      <Fragment>
+        <link rel="alternate" hreflang={lang} href={canonical} />
+        <link rel="alternate" hreflang={en ? 'ar' : 'en'} href={altUrl} />
+      </Fragment>
+    )}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="fonts" />
     <meta name="theme-color" content="#05122B" />
-    <meta property="og:site_name" content={SITE_TITLE} />
-    <meta property="og:locale" content="ar_AE" />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:locale" content={en ? "en_AE" : "ar_AE"} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -77,14 +102,15 @@ const nav = [
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+    <a class="skip" href="#main">{en ? "Skip to content" : "تخطَّ إلى المحتوى"}</a>
     <header class:list={["site-header", { "is-static": staticHeader }]}>
       <div class="wrap">
-        <a class="brand" href="/">{BRAND}<small>{TAGLINE}</small></a>
-        <nav class="nav" aria-label="القائمة الرئيسية">
+        <a class="brand" href={home}>{en ? BRAND_EN : BRAND}<small>{en ? TAGLINE_EN : TAGLINE}</small></a>
+        <nav class="nav" aria-label={en ? "Main menu" : "القائمة الرئيسية"}>
           {nav.map((n) => (
-            <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(encodeURI(n.href)) || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={(n.href === home ? path === home : path.startsWith(encodeURI(n.href)) || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
+          <a class="lang-switch" href={switchHref} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
         </nav>
       </div>
     </header>
@@ -93,10 +119,10 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE_TITLE}. جميع الحقوق محفوظة.</span>
+        <span>© {new Date().getFullYear()} {siteTitle}. {en ? 'All rights reserved.' : 'جميع الحقوق محفوظة.'}</span>
         <span class="social">
-          {SOCIAL.map((s) => <a href={s.url} rel="me noopener" target="_blank">{s.name}</a>)}
-          <a href="/rss.xml">RSS</a>
+          {SOCIAL.map((s) => <a href={s.url} rel="me noopener" target="_blank">{en ? s.label : s.name}</a>)}
+          {!en && <a href="/rss.xml">RSS</a>}
         </span>
       </div>
     </footer>
