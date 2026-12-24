@@ -4,7 +4,7 @@ slug: pudu-robotics-gitex-2026-arabic
 description: "تعرّف على روبوتات بودو في جيتكس 2026: BellaBot وروبوتات التنظيف
   CC1 Pro وET1 وT600 بحمولة 600 كيلو وD7 وD5 وD9، مع فيديو عامر العوضي."
 pubDate: 2026-12-24T14:00:00.000Z
-cover: ""
+cover: /images/pudu-robotics-gitex-2026-arabic/cover.jpg
 categories:
   - technology
 tags:
