@@ -9,6 +9,7 @@ categories: []
 tags: ["UGREEN"]
 keywords: ["UGREEN ClipBuds Pro 2","سماعات يوغرين","سماعات مفتوحة"]
 minutesToRead: 3
+translation: "ugreen-clipbuds-pro-2-review"
 wixId: "c90356aa-ccde-451c-a02a-3dcaa843ad25"
 reviewCategory: "سماعات"
 reviewArt: "earbuds"

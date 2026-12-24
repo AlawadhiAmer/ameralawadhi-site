@@ -9,6 +9,7 @@ categories: ["AI-Powered Productivity","technology","PDF Editing Tools","Ai","Sm
 tags: ["AI-Powered PDF Tools","UPDF Features","PDF Editing for Arabic Users"]
 keywords: ["برنامج UPDF"]
 minutesToRead: 2
+translation: "updf-ai-pdf-editor"
 wixId: "e706b17d-fcf6-4773-9cf9-21eda7a9ceaf"
 reviewCategory: "برامج"
 reviewArt: "pdf"

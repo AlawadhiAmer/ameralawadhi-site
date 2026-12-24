@@ -9,6 +9,7 @@ categories: []
 tags: []
 keywords: ["مكتب أنوفارا الواقف","مكتب واقف كهربائي","Anovara standing desk"]
 minutesToRead: 3
+translation: "anovara-standing-desk-100x60-review"
 wixId: "d509d38e-afd0-40e1-af0a-2320716a37ff"
 reviewCategory: "مكتب"
 reviewArt: "desk"

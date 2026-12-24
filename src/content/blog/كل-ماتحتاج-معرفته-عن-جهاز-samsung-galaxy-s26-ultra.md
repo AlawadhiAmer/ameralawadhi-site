@@ -9,6 +9,7 @@ categories: ["AI-Powered Productivity","Smartphone Innovations","technology","AI
 tags: ["Samsung Galaxy S26 Ultra Features","Advanced Smartphone Technology","AI-Powered Mobile Innovations","samsung","smart phone","mobile"]
 keywords: ["Samsung Galaxy S26 Ultra"]
 minutesToRead: 3
+translation: "samsung-galaxy-s26-ultra-everything-to-know"
 wixId: "6b7cbbc8-1b5c-4156-bd4e-1cef6b188c93"
 reviewCategory: "هواتف"
 reviewArt: "phone"

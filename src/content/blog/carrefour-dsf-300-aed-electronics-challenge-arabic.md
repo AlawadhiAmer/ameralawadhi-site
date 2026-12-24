@@ -9,6 +9,7 @@ categories: ["technology"]
 tags: ["نقاط شير","عروض كارفور","مهرجان دبي للتسوق","DSF 2026","دبي","عروض الإلكترونيات"]
 keywords: ["عروض كارفور مهرجان دبي للتسوق","عروض الإلكترونيات دبي","مهرجان دبي للتسوق 2026","نقاط شير"]
 minutesToRead: 4
+translation: "carrefour-dsf-300-aed-electronics-challenge"
 wixId: "26668195-c30a-4efe-8765-10f2818aeabd"
 reviewCategory: "عروض"
 reviewArt: "cart"

@@ -9,6 +9,7 @@ categories: ["Smartphone Innovations","technology","Ai"]
 tags: []
 keywords: ["نظارة LAWK City Air"]
 minutesToRead: 3
+translation: "lawk-city-air-smart-glasses-ai-meeting-notes"
 wixId: "7b6c85fc-e7be-44d1-b15a-36f4d66b89ba"
 reviewCategory: "نظارات ذكية"
 reviewArt: "glasses"

@@ -40,7 +40,7 @@ Set `draft: true` to keep a post off the live site.
 
 ## English
 
-The English side of the site lives under `/en/` (pages in `src/pages/en/`). An English post is a normal post with `lang: en`; it appears at `/en/post/<slug>/` and only in English lists. To link an Arabic post and its English version, set `translation:` in each to the other's slug: the language switch and Google's hreflang tags then point between them. English wording for the Work with me page is in `src/data/work-with-me.en.json` (update its numbers when you update the Arabic ones).
+The English side of the site lives under `/en/` (pages in `src/pages/en/`). An English post is a normal post with `lang: en`; it appears at `/en/post/<slug>/` and only in English lists. To link an Arabic post and its English version, set `translation:` in each to the other's slug: the language switch and Google's hreflang tags then point between them. English wording for the Work with me page is in `src/data/work-with-me.en.json` (update its numbers when you update the Arabic ones). On the Links page, a link's English title is its `titleEn` in `src/data/links.json` (falls back to `title`).
 
 ## URLs
 

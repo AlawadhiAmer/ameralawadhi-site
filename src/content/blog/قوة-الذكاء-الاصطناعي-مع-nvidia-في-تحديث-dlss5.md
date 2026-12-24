@@ -9,6 +9,7 @@ categories: ["technology","Ai","AI in Gaming","Graphics Technology","NVIDIA Inno
 tags: ["DLSS 5 Features","AI in Gaming","Graphics Technology","Neural Rendering","NVIDIA Innovations"]
 keywords: ["DLSS 5"]
 minutesToRead: 2
+translation: "nvidia-dlss-5-ai-update"
 wixId: "2fa58a2c-438f-4ab5-b09e-c8e82e87e5b8"
 reviewCategory: "ألعاب PC"
 reviewArt: "chip"

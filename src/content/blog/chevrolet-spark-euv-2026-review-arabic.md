@@ -9,6 +9,7 @@ categories: []
 tags: ["Car","Ev","Electric vehical","Technology","Chevy","Spark"]
 keywords: ["شيفروليه سبارك 2026","Chevrolet Spark EUV","سيارة كهربائية الإمارات"]
 minutesToRead: 3
+translation: "chevrolet-spark-euv-2026-review"
 wixId: "0b9c20ee-366c-4471-a9f2-3eecab25ada7"
 reviewCategory: "سيارات"
 reviewArt: "car"

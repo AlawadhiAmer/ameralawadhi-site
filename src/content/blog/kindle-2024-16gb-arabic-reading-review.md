@@ -9,6 +9,7 @@ categories: []
 tags: ["Kindle"]
 keywords: ["كيندل 2024","Kindle 16 GB","كيندل للكتب العربية","جهاز قراءة إلكتروني"]
 minutesToRead: 3
+translation: "kindle-2024-16gb-reading-review"
 wixId: "ee8587e3-f91f-412f-ac89-a3e0bd4e55d8"
 reviewCategory: "قراءة"
 reviewArt: "kindle"

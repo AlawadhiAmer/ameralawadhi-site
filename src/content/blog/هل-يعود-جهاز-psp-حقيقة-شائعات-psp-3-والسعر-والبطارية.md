@@ -9,6 +9,7 @@ categories: []
 tags: []
 keywords: ["PSP 3"]
 minutesToRead: 4
+translation: "is-psp-coming-back-psp-3-rumours"
 wixId: "2c4442a1-b750-41ec-b2de-79fd9b86bf04"
 reviewCategory: "ألعاب"
 reviewArt: "psp"

@@ -7,13 +7,15 @@
       "title": "SOUNDPEATS CC3 Pro سماعات بمشبك",
       "url": "https://geni.us/CC3Pro_YT",
       "img": "/images/links/link-12.jpg",
-      "sponsored": true
+      "sponsored": true,
+      "titleEn": "SOUNDPEATS CC3 Pro clip earbuds"
     },
     {
       "title": "خصومات امازون الجمعة البيضاء",
       "url": "https://mena.urlgeni.us/https://amzn.to/4iSzpnr",
       "img": "/images/links/link-1.jpeg",
-      "sponsored": true
+      "sponsored": true,
+      "titleEn": "Amazon White Friday deals"
     },
     {
       "title": "noon Shopping, Food, Grocery App - App Store",
@@ -25,13 +27,15 @@
       "title": "UGREEN Clipbuds Pro 2 خصم 25% في 11.11",
       "url": "https://amzn.to/4sM2m7P",
       "img": "/images/links/link-3.jpg",
-      "sponsored": true
+      "sponsored": true,
+      "titleEn": "UGREEN ClipBuds Pro 2, 25% off on 11.11"
     },
     {
       "title": "خصم: UPDF برنامج تعديل الملفات",
       "url": "https://updf.com/instagram/ameralawadhi",
       "img": "/images/links/link-4.png",
-      "sponsored": true
+      "sponsored": true,
+      "titleEn": "Discount: UPDF PDF editor"
     },
     {
       "title": "fenda technology",
@@ -51,7 +55,8 @@
     {
       "title": "كيبورد ب 1000 درهم",
       "url": "https://cameltech.ae/ar/collections/keyboards/products/limited-edition-oasis-keyboard",
-      "img": "/images/links/link-8.jpeg"
+      "img": "/images/links/link-8.jpeg",
+      "titleEn": "A 1,000 AED keyboard"
     },
     {
       "title": "WD Black",
@@ -62,12 +67,15 @@
       "title": "Ultrahuman Ring | الخاتم الذكي",
       "url": "http://ultrahuman.com/ameralawadhi",
       "img": "/images/links/link-10.png",
-      "sponsored": true
+      "sponsored": true,
+      "titleEn": "Ultrahuman Ring | Smart ring"
     },
     {
       "title": "الطاوله NAVO",
       "url": "https://navoergonomics.com/product/height-adjustable-smart-standing-desk/",
-      "img": "/images/links/link-11.webp"
+      "img": "/images/links/link-11.webp",
+      "titleEn": "NAVO standing desk"
     }
-  ]
+  ],
+  "bioEn": "Products I share with you"
 }

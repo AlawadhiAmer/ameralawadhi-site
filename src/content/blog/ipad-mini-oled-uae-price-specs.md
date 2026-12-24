@@ -9,6 +9,7 @@ categories: []
 tags: ["iPad mini","Apple","OLED"]
 keywords: ["آيباد ميني OLED","سعر آيباد ميني في الإمارات","iPad mini A20 Pro","آيباد ميني الجديد"]
 minutesToRead: 3
+translation: "ipad-mini-oled-uae-price-specs-en"
 wixId: "9efa6e94-cdd6-494a-9de5-4d8768989400"
 reviewCategory: "أجهزة لوحية"
 reviewArt: "ipad"

@@ -3,17 +3,24 @@
 // Posts come from src/content/blog; each post's reviewCategory, reviewArt and reviewColor
 // set its card. New posts appear here automatically.
 import Base from '../layouts/Base.astro';
-import { getPosts } from '../lib';
+import { getPosts, postUrl, type Lang } from '../lib';
 import { ART } from '../scripts/reviews-art';
 import { SOCIAL } from '../consts';
 
-const all = await getPosts();
+interface Props { lang?: Lang }
+const { lang = 'ar' } = Astro.props;
+const en = lang === 'en';
+const t = en
+  ? { review: 'Review', title: 'Reviews', desc: "Amer Alawadhi's reviews in writing: the product, my experience with it, and what matters before you buy.", tag: 'Calm, clear tech reviews', name: 'Amer Alawadhi', hint: 'Scroll down ↓', paper: 'Every video I post has a story. Here you will find the reviews in writing: the product, my experience with it, and what matters before you buy.', latest: 'Latest reviews', from: 'from the latest videos on the channel.', watch: 'Watch', most: 'Most read', log: 'All posts', seat: 'Take your seat', sub: 'The next story starts with a video.', home: 'Home', homeS: 'The full site', blog: 'Blog', blogS: 'All posts', links: 'Links', linksS: 'Products from the videos', paint: 'Touch the table and move your finger to paint it', sep: ', ' }
+  : { review: 'مراجعة', title: 'مراجعات', desc: 'مراجعات عامر العوضي مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء.', tag: 'مراجعات تقنية بهدوء ووضوح', name: 'عامر العوضي', hint: 'مرّر للأسفل ↓', paper: 'كل فيديو أنشره له قصة. هنا تجد المراجعات مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء.', latest: 'أحدث المراجعات', from: 'من آخر الفيديوهات على الحساب.', watch: 'شاهد', most: 'الأكثر قراءة', log: 'سجل المقالات', seat: 'خذ مكانك', sub: 'القصة القادمة تبدأ بفيديو.', home: 'الرئيسية', homeS: 'الموقع الكامل', blog: 'المدونة', blogS: 'كل المقالات', links: 'الروابط', linksS: 'المنتجات من الفيديوهات', paint: 'المس الطاولة وحرّك إصبعك لتلوينها', sep: '، ' };
+const base = en ? '/en' : '';
+const all = await getPosts(lang);
 const posts = all.map((p) => ({
   t: p.data.title,
   d: p.data.pubDate,
-  href: `/post/${p.id}/`,
+  href: postUrl(p),
   art: ART[p.data.reviewArt ?? ''] ?? ART.default,
-  c: p.data.reviewCategory ?? 'مراجعة',
+  c: p.data.reviewCategory ?? t.review,
   bg: p.data.reviewColor ?? '#22313f',
   img: p.data.cover,
   views: p.data.views ?? 0,
@@ -21,10 +28,10 @@ const posts = all.map((p) => ({
 const top = posts.reduce((a, b) => (b.views > a.views ? b : a), posts[0]);
 const latest = posts.slice(0, 8);
 const spots = [[8, 14], [70, 10], [38, 6], [80, 58], [4, 62], [56, 70], [24, 38], [66, 34]];
-const fmt = (d: Date) => d.toLocaleDateString('ar-AE-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
-const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
+const fmt = (d: Date) => d.toLocaleDateString(en ? 'en-GB' : 'ar-AE-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
+const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join(t.sep);
 ---
-<Base title="مراجعات" canonicalPath="/مراجعات/" description="مراجعات عامر العوضي مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء." staticHeader>
+<Base lang={lang} title={t.title} canonicalPath={en ? "/en/reviews/" : "/مراجعات/"} alternate={en ? "/مراجعات/" : "/en/reviews/"} description={t.desc} staticHeader>
   <Fragment slot="fonts">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,22 +39,22 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
   </Fragment>
   <div class="rv">
     <section class="hero" id="hero">
-      <div class="tag">مراجعات تقنية بهدوء ووضوح</div>
-      <h1 id="heroTitle">عامر العوضي</h1>
+      <div class="tag">{t.tag}</div>
+      <h1 id="heroTitle">{t.name}</h1>
       <div class="art" id="heroArt" set:html={ART.creator} />
-      <div class="hint">مرّر للأسفل ↓</div>
+      <div class="hint">{t.hint}</div>
     </section>
 
     <section class="cardscene" id="cardscene">
       <div class="paper" id="paper">
-        <p>كل فيديو أنشره له قصة. هنا تجد المراجعات مكتوبة: المنتج، تجربتي معه، وما يهمك قبل الشراء.</p>
+        <p>{t.paper}</p>
       </div>
     </section>
 
     <section class="featured" id="featured">
       <div class="head">
-        <h2>أحدث المراجعات</h2>
-        <p>{cats} — من آخر الفيديوهات على الحساب.</p>
+        <h2>{t.latest}</h2>
+        <p>{cats}: {t.from}</p>
       </div>
       <div class="track" id="track">
         {latest.map((p) => (
@@ -64,7 +71,7 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
     </section>
 
     <section class="watch" id="watch">
-      <div class="word" id="word">شاهد</div>
+      <div class="word" id="word">{t.watch}</div>
       {latest.map((p, i) => (
         <div class="chip" style={`inset-inline-start:${spots[i][0]}%;top:${spots[i][1]}%`}>
           <Fragment set:html={p.art} />
@@ -78,12 +85,12 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
         <div class="feat" id="feat">
           <div class="d">{fmt(top.d)}</div>
           <div>
-            <small style="color:var(--gold2)">الأكثر قراءة</small>
+            <small style="color:var(--gold2)">{t.most}</small>
             <h3><a href={top.href} style="text-decoration:none">{top.t}</a></h3>
           </div>
         </div>
       )}
-      <h2>سجل المقالات</h2>
+      <h2>{t.log}</h2>
       <ul class="rows" id="rows">
         {posts.map((p) => (
           <li>
@@ -100,16 +107,16 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
 
     <section class="seat" id="seat">
       <div class="top">
-        <h2>خذ مكانك</h2>
-        <p class="sub">القصة القادمة تبدأ بفيديو.</p>
+        <h2>{t.seat}</h2>
+        <p class="sub">{t.sub}</p>
         <nav class="tabs">
-          <a href="/">الرئيسية<span>الموقع الكامل</span></a>
-          <a href="/blog/">المدونة<span>كل المقالات</span></a>
-          <a href="/links/">الروابط<span>المنتجات من الفيديوهات</span></a>
+          <a href={`${base}/`}>{t.home}<span>{t.homeS}</span></a>
+          <a href={`${base}/blog/`}>{t.blog}<span>{t.blogS}</span></a>
+          <a href={`${base}/links/`}>{t.links}<span>{t.linksS}</span></a>
         </nav>
       </div>
       <div class="paint" id="paint"><canvas id="cv"></canvas></div>
-      <div class="ph" id="ph">المس الطاولة وحرّك إصبعك لتلوينها</div>
+      <div class="ph" id="ph">{t.paint}</div>
       <div class="foot">
         <span dir="ltr">ameralawadhi.ae</span>
         <span>{SOCIAL.filter((s) => s.label !== 'X').map((s, i) => <>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="me noopener">{s.label}</a></>)}</span>
@@ -126,6 +133,7 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join('، ');
 .rv .hero{height:100vh;height:100svh;position:relative;overflow:hidden;background:var(--navy);color:var(--cream);display:grid;place-items:center}
 .rv .hero .tag{position:absolute;top:18%;font-size:14px;color:var(--gold2);text-align:center;padding:0 16px}
 .rv .hero h1{font-size:clamp(64px,17vw,260px);font-weight:700;letter-spacing:-.01em;white-space:nowrap;position:relative;z-index:1;text-shadow:0 6px 30px #0006;color:var(--cream)}
+html[lang="en"] .rv .hero h1{font-size:clamp(44px,11vw,180px)}
 .rv .hero .art{position:absolute;bottom:-14%;width:min(78vw,520px);aspect-ratio:1;color:var(--gold);z-index:2}
 .rv .hero .art svg{width:100%;height:100%;filter:drop-shadow(0 20px 40px #0008)}
 .rv .hint{position:absolute;bottom:20px;font-size:13px;color:var(--gold2);opacity:.8;z-index:3}
@@ -198,8 +206,9 @@ if (!reduce) {
   const track = document.getElementById('track')!;
   const dist = () => Math.max(0, track.scrollWidth - innerWidth);
   gsap.from('.rv .featured h2', { yPercent: 60, opacity: 0, scrollTrigger: { trigger: '#featured', start: 'top 80%', end: 'top 30%', scrub: 1 } });
-  // RTL: the track overflows to the left, so it moves right as you scroll.
-  gsap.to(track, { x: () => dist(), ease: 'none', scrollTrigger: { trigger: '#featured', start: 'top top', end: () => '+=' + (dist() + innerHeight * 0.4), scrub: 1, pin: true, invalidateOnRefresh: true } });
+  // RTL: the track overflows to the left, so it moves right as you scroll (left in English).
+  const dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+  gsap.to(track, { x: () => dir * dist(), ease: 'none', scrollTrigger: { trigger: '#featured', start: 'top top', end: () => '+=' + (dist() + innerHeight * 0.4), scrub: 1, pin: true, invalidateOnRefresh: true } });
   gsap.utils.toArray<Element>('.rv .box svg').forEach((s) => gsap.fromTo(s, { xPercent: -12 }, { xPercent: 12, ease: 'none', scrollTrigger: { trigger: '#featured', start: 'top top', end: () => '+=' + dist(), scrub: true } }));
   const w = gsap.timeline({ scrollTrigger: { trigger: '#watch', start: 'top top', end: '+=120%', scrub: 1, pin: true } });
   w.from('#word', { scale: 0.6, opacity: 0, duration: 0.3 })
