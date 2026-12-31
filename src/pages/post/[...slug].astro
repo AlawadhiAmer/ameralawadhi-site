@@ -1,22 +1,11 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate, slugify, translationUrl } from '../../lib';
+import { findPost, formatDate, slugify, translationUrl } from '../../lib';
 import { SITE_TITLE } from '../../consts';
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  // Arabic addresses also get a plain-English copy, so a host that mishandles
-  // Arabic file names can serve them through the rewrites in public/_redirects.
-  return posts.flatMap((post) => {
-    const paths = [{ params: { slug: post.id }, props: { post } }];
-    if (!/^[\x00-\x7f]+$/.test(post.id) && post.data.wixId) {
-      paths.push({ params: { slug: `p-${post.data.wixId.slice(0, 8)}` }, props: { post } });
-    }
-    return paths;
-  });
-}
-const { post } = Astro.props;
+const post = await findPost(Astro.params.slug, 'ar');
+if (!post) return new Response(null, { status: 404 });
 const { Content } = await render(post);
 const d = post.data;
 const url = new URL(`/post/${post.id}/`, Astro.site).href;

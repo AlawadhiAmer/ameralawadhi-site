@@ -1,14 +1,11 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { getPosts, formatDate, readTime, translationUrl } from '../../../lib';
+import { findPost, formatDate, readTime, translationUrl } from '../../../lib';
 import { SITE_TITLE_EN } from '../../../consts';
 
-export async function getStaticPaths() {
-  const posts = await getPosts('en');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
-}
-const { post } = Astro.props;
+const post = await findPost(Astro.params.slug, 'en');
+if (!post) return new Response(null, { status: 404 });
 const { Content } = await render(post);
 const d = post.data;
 const path = `/en/post/${post.id}/`;

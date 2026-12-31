@@ -26,8 +26,9 @@ const en = lang === 'en';
 const siteTitle = en ? SITE_TITLE_EN : SITE_TITLE;
 const description = Astro.props.description ?? (en ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION);
 const fullTitle = title ? (title.includes(siteTitle) ? title : `${title} | ${siteTitle}`) : siteTitle;
-const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
-const path = Astro.url.pathname;
+// Pages also open without the final slash; the canonical address always has it.
+const path = Astro.url.pathname.replace(/\/*$/, '/');
+const canonical = new URL(canonicalPath ?? path, Astro.site);
 const home = en ? '/en/' : '/';
 const nav = en
   ? [

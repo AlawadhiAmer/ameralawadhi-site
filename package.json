@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/almarai": "^5.3.1",
     "@wix/astro": "^3.2.1",
     "@wix/astro-wix-hosting-adapter": "^3.0.5",
