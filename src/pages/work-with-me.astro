@@ -1,4 +1,5 @@
 ---
+import FormError from '../components/FormError.astro';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib';
@@ -6,7 +7,7 @@ import { EMAIL } from '../consts';
 import data from '../data/work-with-me.json';
 const work = (await getPosts()).slice(0, 3);
 ---
-<Base alternate="/en/work-with-me/" title="اعمل معي" description="للعلامات التجارية: تعاون إعلاني مع عامر العوضي على إنستغرام وتيك توك ويوتيوب والموقع. أرقام المتابعين والخدمات وطريقة التواصل.">
+<Base alternate="/en/work-with-me" title="اعمل معي" description="للعلامات التجارية: تعاون إعلاني مع عامر العوضي على إنستغرام وتيك توك ويوتيوب والموقع. أرقام المتابعين والخدمات وطريقة التواصل.">
   <section class="hero wrap">
     <h1>اعمل معي</h1>
     <p>أقدّم أخبار التقنية ومراجعات الأجهزة بالعربي من دبي. إذا عندك منتج أو عرض تبغى توصله لجمهور تقني في الإمارات والخليج، خلنا نشتغل مع بعض.</p>
@@ -53,8 +54,10 @@ const work = (await getPosts()).slice(0, 3);
   <section class="page" id="enquiry">
     <h2>اطلب تعاونًا</h2>
     <p>املأ النموذج وسأرد عليك خلال يومين، أو راسلني مباشرة على <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-    <form class="contact" name="work-with-me" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-url">
+    <FormError lang="ar" />
+    <form class="contact" name="work-with-me" method="POST" action="/api/contact">
       <input type="hidden" name="form-name" value="work-with-me" />
+      <input type="hidden" name="lang" value="ar" />
       <p hidden><label>لا تملأ هذا الحقل <input name="company-url" /></label></p>
       <div class="row">
         <label>الاسم <input name="name" autocomplete="name" required /></label>

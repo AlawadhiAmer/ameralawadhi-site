@@ -14,7 +14,7 @@ const posts = (await getPosts('en')).slice(0, 9);
     <h2 class="section-title">Latest posts</h2>
     {posts.length > 0
       ? <div class="grid">{posts.map((post, i) => <PostCard post={post} eager={i < 3} />)}</div>
-      : <p class="meta">English posts are coming soon. Until then, <a href="/blog/">see the Arabic blog</a>.</p>}
-    <p class="more"><a href="/en/blog/">All English posts</a> · <a href="/blog/" lang="ar" hreflang="ar">المدونة بالعربي</a></p>
+      : <p class="meta">English posts are coming soon. Until then, <a href="/blog">see the Arabic blog</a>.</p>}
+    <p class="more"><a href="/en/blog">All English posts</a> · <a href="/blog" lang="ar" hreflang="ar">المدونة بالعربي</a></p>
   </section>
 </Base>

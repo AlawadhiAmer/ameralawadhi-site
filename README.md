@@ -7,7 +7,7 @@ Amer Alawadhi's Arabic blog, built with [Astro](https://astro.build). Moved from
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
+npm run build    # server build in dist/, needs .env.local (see Hosting)
 ```
 
 ## Add a post
@@ -48,4 +48,18 @@ Post URLs match the old Wix ones (`/post/<slug>`), so existing links and Google 
 
 ## Hosting
 
-Any static host works (Cloudflare Pages, Netlify, Vercel). Build command `npm run build`, output folder `dist`.
+The site runs on Wix (a Wix-managed headless site) at www.ameralawadhi.ae. Pushing to GitHub does not publish it. To publish, with Node 24.22 or later:
+
+```sh
+npm install
+npx @wix/cli@latest login      # approve the code with the Wix account that owns the site
+npx @wix/cli@latest env pull   # writes .env.local, never commit it
+npx @wix/cli@latest build
+npx @wix/cli@latest release
+```
+
+Pages are rendered on request (`output: 'server'`), because Wix does not serve a folder's `index.html`.
+
+Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Forms. Wix then emails the site owner. Messages and spam are in the Wix dashboard under Forms.
+
+`netlify.toml` stops Netlify from building, so its last copy of the old site stays as it was.

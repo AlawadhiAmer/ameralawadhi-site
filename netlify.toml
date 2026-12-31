@@ -1,6 +1,3 @@
+# The site is hosted on Wix. Skip every Netlify build.
 [build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "22"
+  ignore = "exit 0"
