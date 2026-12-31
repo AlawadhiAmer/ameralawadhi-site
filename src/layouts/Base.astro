@@ -93,15 +93,6 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
         </script>
       </Fragment>
     )}
-    <script is:inline>
-      // Finish Netlify Identity invites and password resets, then send the editor to /admin/.
-      if (/(invite|recovery|confirmation)_token|access_token/.test(location.hash)) {
-        const s = document.createElement('script');
-        s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
-        s.onload = () => window.netlifyIdentity.on('login', () => { location.href = '/admin/'; });
-        document.head.appendChild(s);
-      }
-    </script>
   </head>
   <body>
     <a class="skip" href="#main">{en ? "Skip to content" : "تخطَّ إلى المحتوى"}</a>

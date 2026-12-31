@@ -1,0 +1,16 @@
+---
+// Shown above a form when a message could not be sent (the page reopens with ?error=1).
+import { EMAIL } from '../consts';
+const { lang = 'ar' } = Astro.props;
+---
+<p id="send-error" class="form-error" role="alert" hidden>
+  {lang === 'en'
+    ? <>Your message wasn't sent. Please try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>
+    : <>لم تُرسل رسالتك. حاول مرة أخرى، أو راسلني على <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+</p>
+<script is:inline>
+  if (new URLSearchParams(location.search).has('error')) document.getElementById('send-error').hidden = false;
+</script>
+<style>
+  .form-error { border: 1px solid currentColor; border-radius: 0.5rem; padding: 0.75rem 1rem; }
+</style>
