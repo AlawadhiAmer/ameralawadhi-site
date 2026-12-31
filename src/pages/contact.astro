@@ -3,14 +3,14 @@ import FormError from '../components/FormError.astro';
 import Base from '../layouts/Base.astro';
 import { EMAIL, SOCIAL } from '../consts';
 ---
-<Base alternate="/en/contact/" title="تواصل معي" description="للتعاون أو الاستفسار، تواصل مع عامر العوضي.">
+<Base alternate="/en/contact" title="تواصل معي" description="للتعاون أو الاستفسار، تواصل مع عامر العوضي.">
   <section class="page">
     <h1>تواصل معي</h1>
     <p>دبي، الإمارات<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     <ul class="chips">
       {SOCIAL.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.name}</a></li>)}
     </ul>
-    <p>للعلامات التجارية: شوف <a href="/work-with-me/">صفحة اعمل معي</a> للأرقام وأنواع التعاون.</p>
+    <p>للعلامات التجارية: شوف <a href="/work-with-me">صفحة اعمل معي</a> للأرقام وأنواع التعاون.</p>
     <h2>راسلني</h2>
     <p>للتعاون أو الاستفسار، املأ النموذج وسأرد عليك في أقرب وقت.</p>
     <FormError lang="ar" />

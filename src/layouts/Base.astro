@@ -26,31 +26,31 @@ const en = lang === 'en';
 const siteTitle = en ? SITE_TITLE_EN : SITE_TITLE;
 const description = Astro.props.description ?? (en ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION);
 const fullTitle = title ? (title.includes(siteTitle) ? title : `${title} | ${siteTitle}`) : siteTitle;
-// Pages also open without the final slash; the canonical address always has it.
-const path = Astro.url.pathname.replace(/\/*$/, '/');
+// Wix redirects addresses that end in a slash, so no link or canonical address has one.
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonical = new URL(canonicalPath ?? path, Astro.site);
-const home = en ? '/en/' : '/';
+const home = en ? '/en' : '/';
 const nav = en
   ? [
-      { href: '/en/', label: 'Home' },
-      { href: '/en/reviews/', label: 'Reviews' },
-      { href: '/en/links/', label: 'Links' },
-      { href: '/en/blog/', label: 'Blog' },
-      { href: '/en/about/', label: 'About' },
-      { href: '/en/work-with-me/', label: 'Work with me' },
-      { href: '/en/contact/', label: 'Contact' },
+      { href: '/en', label: 'Home' },
+      { href: '/en/reviews', label: 'Reviews' },
+      { href: '/en/links', label: 'Links' },
+      { href: '/en/blog', label: 'Blog' },
+      { href: '/en/about', label: 'About' },
+      { href: '/en/work-with-me', label: 'Work with me' },
+      { href: '/en/contact', label: 'Contact' },
     ]
   : [
       { href: '/', label: 'الرئيسية' },
-      { href: '/مراجعات/', label: 'مراجعات' },
-      { href: '/links/', label: 'الروابط' },
-      { href: '/blog/', label: 'المدونة' },
-      { href: '/about/', label: 'نبذة عني' },
-      { href: '/work-with-me/', label: 'اعمل معي' },
-      { href: '/contact/', label: 'تواصل معي' },
+      { href: '/مراجعات', label: 'مراجعات' },
+      { href: '/links', label: 'الروابط' },
+      { href: '/blog', label: 'المدونة' },
+      { href: '/about', label: 'نبذة عني' },
+      { href: '/work-with-me', label: 'اعمل معي' },
+      { href: '/contact', label: 'تواصل معي' },
     ];
 // Language switch: the same page in the other language, or that language's home page.
-const switchHref = alternate ?? (en ? '/' : '/en/');
+const switchHref = alternate ?? (en ? '/' : '/en');
 const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
 ---
 <!doctype html>

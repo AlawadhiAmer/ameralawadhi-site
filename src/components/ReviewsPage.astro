@@ -31,7 +31,7 @@ const spots = [[8, 14], [70, 10], [38, 6], [80, 58], [4, 62], [56, 70], [24, 38]
 const fmt = (d: Date) => d.toLocaleDateString(en ? 'en-GB' : 'ar-AE-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
 const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join(t.sep);
 ---
-<Base lang={lang} title={t.title} canonicalPath={en ? "/en/reviews/" : "/مراجعات/"} alternate={en ? "/مراجعات/" : "/en/reviews/"} description={t.desc} staticHeader>
+<Base lang={lang} title={t.title} canonicalPath={en ? "/en/reviews" : "/مراجعات"} alternate={en ? "/مراجعات" : "/en/reviews"} description={t.desc} staticHeader>
   <Fragment slot="fonts">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -110,9 +110,9 @@ const cats = [...new Set(latest.map((p) => p.c))].slice(0, 4).join(t.sep);
         <h2>{t.seat}</h2>
         <p class="sub">{t.sub}</p>
         <nav class="tabs">
-          <a href={`${base}/`}>{t.home}<span>{t.homeS}</span></a>
-          <a href={`${base}/blog/`}>{t.blog}<span>{t.blogS}</span></a>
-          <a href={`${base}/links/`}>{t.links}<span>{t.linksS}</span></a>
+          <a href={base || '/'}>{t.home}<span>{t.homeS}</span></a>
+          <a href={`${base}/blog`}>{t.blog}<span>{t.blogS}</span></a>
+          <a href={`${base}/links`}>{t.links}<span>{t.linksS}</span></a>
         </nav>
       </div>
       <div class="paint" id="paint"><canvas id="cv"></canvas></div>

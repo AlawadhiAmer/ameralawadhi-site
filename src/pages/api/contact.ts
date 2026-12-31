@@ -30,10 +30,10 @@ export const POST: APIRoute = async ({ request }) => {
   const text = (key: string) => String(data?.get(key) ?? '').trim();
   const base = text('lang') === 'en' ? '/en' : '';
   const form = FORMS[text('form-name')];
-  if (!data || !form) return go(`${base}/contact/?error=1#send-error`);
+  if (!data || !form) return go(`${base}/contact?error=1#send-error`);
 
-  const thanks = `${base}/contact/thanks/`;
-  const failed = `${base}/${form.page}/?error=1#send-error`;
+  const thanks = `${base}/contact/thanks`;
+  const failed = `${base}/${form.page}?error=1#send-error`;
   if (text(form.honeypot)) return go(thanks); // a bot filled the hidden field
   if (form.required.some((key) => !text(key))) return go(failed);
 

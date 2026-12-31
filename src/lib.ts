@@ -11,7 +11,7 @@ export async function getPosts(lang: Lang = 'ar') {
 
 // Address of a post in its own language.
 export const postUrl = (post: CollectionEntry<'blog'>) =>
-  post.data.lang === 'en' ? `/en/post/${post.id}/` : `/post/${post.id}/`;
+  post.data.lang === 'en' ? `/en/post/${post.id}` : `/post/${post.id}`;
 
 // Address of the same post in the other language, when there is one.
 export async function translationUrl(post: CollectionEntry<'blog'>) {
