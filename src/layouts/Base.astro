@@ -104,11 +104,17 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
     <header class:list={["site-header", { "is-static": staticHeader }]}>
       <div class="wrap">
         <a class="brand" href={home}>{en ? BRAND_EN : BRAND}<small>{en ? TAGLINE_EN : TAGLINE}</small></a>
-        <nav class="nav" aria-label={en ? "Main menu" : "القائمة الرئيسية"}>
+        <div class="header-tools">
+          <a class="lang-switch" href={switchHref} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
+          <button class="menu-button" type="button" popovertarget="site-menu" aria-label={en ? 'Open menu' : 'افتح القائمة'}><span class="bars" aria-hidden="true"></span></button>
+        </div>
+        {/* The browser's own popover opens and closes this menu: Escape or a click outside closes it, no script needed. */}
+        <nav id="site-menu" class="site-menu" popover aria-label={en ? "Main menu" : "القائمة الرئيسية"}>
+          <button class="menu-button menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label={en ? 'Close menu' : 'أغلق القائمة'}><span class="bars" aria-hidden="true"></span></button>
           {nav.map((n) => (
             <a href={n.href} aria-current={(n.href === home ? path === home : path.startsWith(encodeURI(n.href)) || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="lang-switch" href={switchHref} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
+          <a class="menu-small" href={en ? '/en/privacy' : '/privacy'}>{en ? 'Privacy policy' : 'سياسة الخصوصية'}</a>
         </nav>
       </div>
     </header>
