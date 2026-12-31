@@ -63,3 +63,7 @@ Pages are rendered on request (`output: 'server'`), because Wix does not serve a
 Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Forms. Wix then emails the site owner. Messages and spam are in the Wix dashboard under Forms.
 
 `netlify.toml` stops Netlify from building, so its last copy of the old site stays as it was.
+
+## Ads
+
+Google AdSense is set by `ADSENSE_PUBLISHER_ID` in `src/consts.ts` and `public/ads.txt` (keep both the same). The ad code loads only on blog posts, so the other pages stay free of ads. The privacy policy (`/privacy`, `/en/privacy`) covers ads, analytics and the forms: update it when any of those change.

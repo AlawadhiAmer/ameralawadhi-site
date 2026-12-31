@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL } from '../../consts';
+---
+<Base lang="en" alternate="/privacy" title="Privacy policy" description="How Amer Alawadhi's website uses your information, cookies and ads.">
+  <section class="page prose" style="padding-inline:20px">
+    <h1>Privacy policy</h1>
+    <p>Last updated: 1 January 2027</p>
+    <p>This page explains what information ameralawadhi.ae collects and how it is used.</p>
+
+    <h2>Messages you send</h2>
+    <p>When you send the Contact or Work with me form, I receive what you write, such as your name, email address and message. I use it only to reply to you, and I don't sell it to anyone. Messages are stored by Wix, the company that hosts this site, and a copy reaches my Gmail inbox.</p>
+
+    <h2>Visitor statistics</h2>
+    <p>This site uses Google Analytics to see how many people visit and which pages they read most. It uses cookies and collects information such as your device type, approximate country and the pages you visited.</p>
+
+    <h2>Ads</h2>
+    <p>This site may show ads from Google AdSense:</p>
+    <ul>
+      <li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites.</li>
+      <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and other sites on the internet.</li>
+      <li>You can turn off personalised ads in <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ads Settings</a>, or opt out of some other vendors at <a href="https://www.aboutads.info/choices" rel="noopener" target="_blank">aboutads.info</a>.</li>
+    </ul>
+    <p>Read more: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">how Google uses information from sites that use its services</a>.</p>
+
+    <h2>Videos and outside links</h2>
+    <p>Some posts include YouTube videos, and YouTube may use cookies when they are shown or played. Some product links are affiliate links, which means I may earn a commission if you buy through them, at no extra cost to you. Other websites have their own privacy policies.</p>
+
+    <h2>Your choices</h2>
+    <p>You can delete or block cookies in your browser settings. To ask for a copy of your information or have a message you sent deleted, email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  </section>
+</Base>

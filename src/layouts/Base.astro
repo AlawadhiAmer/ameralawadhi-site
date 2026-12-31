@@ -6,7 +6,7 @@ import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/almarai/latin-800.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID, SITE_TITLE_EN, SITE_DESCRIPTION_EN, BRAND_EN, TAGLINE_EN } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID, ADSENSE_PUBLISHER_ID, SITE_TITLE_EN, SITE_DESCRIPTION_EN, BRAND_EN, TAGLINE_EN } from '../consts';
 
 interface Props {
   title?: string;
@@ -94,6 +94,10 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
         </script>
       </Fragment>
     )}
+    {ADSENSE_PUBLISHER_ID && <meta name="google-adsense-account" content={`ca-${ADSENSE_PUBLISHER_ID}`} />}
+    {ADSENSE_PUBLISHER_ID && type === 'article' && (
+      <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_PUBLISHER_ID}`} crossorigin="anonymous"></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{en ? "Skip to content" : "تخطَّ إلى المحتوى"}</a>
@@ -117,6 +121,7 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
         <span class="social">
           {SOCIAL.map((s) => <a href={s.url} rel="me noopener" target="_blank">{en ? s.label : s.name}</a>)}
           {!en && <a href="/rss.xml">RSS</a>}
+          <a href={en ? '/en/privacy' : '/privacy'}>{en ? 'Privacy' : 'الخصوصية'}</a>
         </span>
       </div>
     </footer>

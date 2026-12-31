@@ -18,3 +18,8 @@ export const SOCIAL = [
 
 // Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn tracking off.
 export const GA_MEASUREMENT_ID = 'G-1NEYRP0PGE';
+
+// Google AdSense publisher ID (looks like pub-0000000000000000). Leave empty to turn ads off.
+// The site-ownership tag is on every page; the ad code itself loads only on blog posts.
+// public/ads.txt holds the same ID.
+export const ADSENSE_PUBLISHER_ID = 'pub-8991105633400162';
