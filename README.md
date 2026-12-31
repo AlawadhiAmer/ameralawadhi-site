@@ -66,4 +66,4 @@ Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Fo
 
 ## Ads
 
-Google AdSense is set by `ADSENSE_PUBLISHER_ID` in `src/consts.ts` and `public/ads.txt` (keep both the same). The ad code loads only on blog posts, so the other pages stay free of ads. The privacy policy (`/privacy`, `/en/privacy`) covers ads, analytics and the forms: update it when any of those change.
+Google AdSense is set by `ADSENSE_PUBLISHER_ID` in `src/consts.ts`. `/ads.txt` is a Wix setting (dashboard, Marketing Integrations, Ads.txt): Wix ignores an `ads.txt` in `public/`. Keep both IDs the same. The ad code loads only on blog posts, so the other pages stay free of ads. The privacy policy (`/privacy`, `/en/privacy`) covers ads, analytics and the forms: update it when any of those change.
