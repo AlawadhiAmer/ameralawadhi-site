@@ -3,8 +3,8 @@ import type { APIRoute } from 'astro';
 import { getGroups, getPosts, postUrl } from '../lib';
 
 const PAGES = [
-  '/', '/مراجعات', '/links', '/blog', '/about', '/work-with-me', '/contact', '/contact/thanks', '/privacy',
-  '/en', '/en/reviews', '/en/links', '/en/blog', '/en/about', '/en/work-with-me', '/en/contact', '/en/contact/thanks', '/en/privacy',
+  '/', '/مراجعات', '/links', '/blog', '/about', '/work-with-me', '/contact', '/privacy',
+  '/en', '/en/reviews', '/en/links', '/en/blog', '/en/about', '/en/work-with-me', '/en/contact', '/en/privacy',
 ];
 
 export const GET: APIRoute = async ({ site }) => {
