@@ -110,6 +110,7 @@ html:has(#site-menu:popover-open) { overflow: hidden; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 .chips a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--grid); color: var(--champagne); text-decoration: none; font-size: .85rem; }
 .chips a:hover { border-color: var(--rose); }
+.post-banner { max-width: var(--prose); margin: 16px auto 0; padding: 0 20px; }
 .post-promos { max-width: var(--prose); margin: -24px auto 0; padding: 0 20px 64px; }
 
 /* footer */
