@@ -39,9 +39,35 @@ h1, h2, h3, h4 { color: var(--champagne); line-height: 1.5; font-weight: 800; }
 .brand small { display: block; font-size: .72rem; font-weight: 400; color: var(--glow); text-shadow: none; line-height: 1.2; }
 .brand { line-height: 1.3;
   color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.35rem; text-shadow: 0 0 18px rgba(212, 239, 247, .35); }
-.nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.nav a { color: var(--glow); text-decoration: none; font-weight: 700; }
-.nav a[aria-current="page"], .nav a:hover { color: var(--champagne); }
+.header-tools { display: flex; align-items: center; gap: 12px; }
+.lang-switch { color: var(--champagne); text-decoration: none; font-weight: 700; font-size: .95rem; line-height: 1; border: 1px solid var(--grid); border-radius: 999px; padding: 12px 16px; }
+.lang-switch:hover { border-color: var(--rose); }
+
+/* menu button and the panel it opens */
+.menu-button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; background: none; border: 1px solid var(--grid); border-radius: 12px; cursor: pointer; }
+.menu-button:hover { border-color: var(--rose); }
+.menu-button:focus-visible, .lang-switch:focus-visible, .site-menu a:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.bars, .bars::before, .bars::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--champagne); }
+.bars { position: relative; }
+.bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+.bars::before { top: -7px; }
+.bars::after { top: 7px; }
+.menu-close .bars { background: none; }
+.menu-close .bars::before { top: 0; transform: rotate(45deg); }
+.menu-close .bars::after { top: 0; transform: rotate(-45deg); }
+.site-menu { --away: 100%; position: fixed; inset: 0; inset-inline-start: auto; box-sizing: border-box; width: min(340px, 86vw); height: 100dvh; margin: 0; padding: 11px 20px 28px; border: 0; border-inline-start: 1px solid var(--grid); background: var(--midnight); color: var(--text); overflow-y: auto; transform: translateX(var(--away)); transition: transform .25s ease, display .25s allow-discrete, overlay .25s allow-discrete; }
+[dir="rtl"] .site-menu { --away: -100%; }
+.site-menu:popover-open { display: flex; flex-direction: column; transform: none; }
+@starting-style { .site-menu:popover-open { transform: translateX(var(--away)); } }
+.site-menu::backdrop { background: rgba(2, 10, 24, .65); }
+.site-menu .menu-close { align-self: flex-end; flex: none; margin-bottom: 12px; }
+.site-menu a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 10px 12px; border-bottom: 1px solid rgba(30, 74, 110, .5); }
+.site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--champagne); }
+.site-menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--rose); }
+[dir="rtl"] .site-menu a[aria-current="page"] { box-shadow: inset -3px 0 0 var(--rose); }
+.site-menu .menu-small { margin-top: auto; border-bottom: 0; color: var(--glow); font-size: .9rem; font-weight: 400; }
+html:has(#site-menu:popover-open) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .site-menu { transition: none; } }
 
 /* hero */
 .hero { padding: 64px 0 40px; }
@@ -102,11 +128,6 @@ form.contact input, form.contact textarea { font: inherit; font-size: 16px; colo
 form.contact input:focus, form.contact textarea:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
 form.contact button { justify-self: start; font: inherit; font-weight: 800; background: var(--rose); color: var(--midnight); border: 0; border-radius: 999px; padding: 10px 28px; cursor: pointer; }
 form.contact button:hover { background: var(--champagne); }
-@media (max-width: 860px) {
-  .site-header .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; }
-  .site-header { position: static; }
-  .nav { gap: 6px 16px; font-size: .95rem; }
-}
 @media (max-width: 600px) {
   body { font-size: 17px; }
   form.contact .row { grid-template-columns: 1fr; }
@@ -139,6 +160,4 @@ form.contact select { font: inherit; font-size: 16px; color: var(--text); backgr
 
 /* English pages */
 html[lang="en"] body { line-height: 1.7; }
-.nav .lang-switch { color: var(--champagne); border: 1px solid var(--grid); border-radius: 999px; padding: 0 12px; }
-.nav .lang-switch:hover { border-color: var(--rose); }
 .more { margin: -32px 0 56px; }

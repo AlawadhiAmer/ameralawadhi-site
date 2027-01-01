@@ -6,7 +6,7 @@ import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/almarai/latin-800.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID, SITE_TITLE_EN, SITE_DESCRIPTION_EN, BRAND_EN, TAGLINE_EN } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SOCIAL, BRAND, TAGLINE, GA_MEASUREMENT_ID, ADSENSE_PUBLISHER_ID, SITE_TITLE_EN, SITE_DESCRIPTION_EN, BRAND_EN, TAGLINE_EN } from '../consts';
 
 interface Props {
   title?: string;
@@ -94,17 +94,27 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
         </script>
       </Fragment>
     )}
+    {ADSENSE_PUBLISHER_ID && <meta name="google-adsense-account" content={`ca-${ADSENSE_PUBLISHER_ID}`} />}
+    {ADSENSE_PUBLISHER_ID && type === 'article' && (
+      <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_PUBLISHER_ID}`} crossorigin="anonymous"></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{en ? "Skip to content" : "تخطَّ إلى المحتوى"}</a>
     <header class:list={["site-header", { "is-static": staticHeader }]}>
       <div class="wrap">
         <a class="brand" href={home}>{en ? BRAND_EN : BRAND}<small>{en ? TAGLINE_EN : TAGLINE}</small></a>
-        <nav class="nav" aria-label={en ? "Main menu" : "القائمة الرئيسية"}>
+        <div class="header-tools">
+          <a class="lang-switch" href={switchHref} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
+          <button class="menu-button" type="button" popovertarget="site-menu" aria-label={en ? 'Open menu' : 'افتح القائمة'}><span class="bars" aria-hidden="true"></span></button>
+        </div>
+        {/* The browser's own popover opens and closes this menu: Escape or a click outside closes it, no script needed. */}
+        <nav id="site-menu" class="site-menu" popover aria-label={en ? "Main menu" : "القائمة الرئيسية"}>
+          <button class="menu-button menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label={en ? 'Close menu' : 'أغلق القائمة'}><span class="bars" aria-hidden="true"></span></button>
           {nav.map((n) => (
             <a href={n.href} aria-current={(n.href === home ? path === home : path.startsWith(encodeURI(n.href)) || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="lang-switch" href={switchHref} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
+          <a class="menu-small" href={en ? '/en/privacy' : '/privacy'}>{en ? 'Privacy policy' : 'سياسة الخصوصية'}</a>
         </nav>
       </div>
     </header>
@@ -117,6 +127,7 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
         <span class="social">
           {SOCIAL.map((s) => <a href={s.url} rel="me noopener" target="_blank">{en ? s.label : s.name}</a>)}
           {!en && <a href="/rss.xml">RSS</a>}
+          <a href={en ? '/en/privacy' : '/privacy'}>{en ? 'Privacy' : 'الخصوصية'}</a>
         </span>
       </div>
     </footer>
