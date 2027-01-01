@@ -1,0 +1,41 @@
+---
+// The banner at the top of the blog and of each post. Empty, it invites brands to advertise.
+// To sell it, fill in "banner" in src/data/promos.json: { "title", "titleEn", "url", "img" } (img: wide picture, optional).
+import type { Lang } from '../lib';
+import data from '../data/promos.json';
+
+interface Props { lang?: Lang }
+const { lang = 'ar' } = Astro.props;
+const en = lang === 'en';
+interface Banner { title: string; titleEn?: string; url: string; img?: string }
+const ad = data.banner as Banner | null;
+const title = ad && (en ? (ad.titleEn ?? ad.title) : ad.title);
+---
+<aside class="ad-banner" aria-label={en ? 'Ad space' : 'مساحة إعلانية'}>
+  {ad ? (
+    <a class="sold" href={ad.url} target="_blank" rel="noopener sponsored">
+      <small>{en ? 'Ad' : 'إعلان'}</small>
+      {ad.img ? <img src={ad.img} alt={title} decoding="async" /> : <strong dir="auto">{title}</strong>}
+    </a>
+  ) : data.showAdvertise && (
+    <a class="open" href={en ? '/en/work-with-me#enquiry' : '/work-with-me#enquiry'}>
+      <span><strong>{en ? 'Advertise here' : 'أعلن هنا'}</strong> {en ? 'This space is open for your brand' : 'هذه المساحة متاحة لعلامتك التجارية'}</span>
+      <span class="cta">{en ? 'Get in touch' : 'تواصل معي'}</span>
+    </a>
+  )}
+</aside>
+<style>
+  .ad-banner { margin: 0 0 24px; }
+  .ad-banner:empty { display: none; }
+  a { display: flex; align-items: center; gap: 12px 20px; border-radius: var(--radius); color: var(--text); text-decoration: none; transition: border-color .15s; }
+  .open { flex-wrap: wrap; justify-content: space-between; min-height: 84px; padding: 16px 20px; border: 1px dashed var(--bronze); color: var(--glow); line-height: 1.6; }
+  .open strong { display: block; color: var(--champagne); font-size: 1.15rem; }
+  .cta { flex: none; padding: 7px 20px; border-radius: 999px; background: var(--rose); color: var(--midnight); font-weight: 800; font-size: .95rem; }
+  .open:hover { border-color: var(--rose); color: var(--glow); }
+  .open:hover .cta { background: var(--champagne); }
+  .sold { position: relative; min-height: 84px; justify-content: center; overflow: hidden; border: 1px solid var(--grid); background: var(--ocean); padding: 0; }
+  .sold:hover { border-color: var(--rose); }
+  .sold img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; margin: 0; border-radius: 0; }
+  .sold strong { color: var(--champagne); font-size: 1.15rem; padding: 26px 20px 16px; }
+  .sold small { position: absolute; top: 6px; inset-inline-start: 8px; padding: 0 8px; border-radius: 6px; background: var(--midnight); color: var(--glow); font-size: .75rem; line-height: 1.7; }
+</style>

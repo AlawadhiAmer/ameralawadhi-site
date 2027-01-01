@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Promos from '../../../components/Promos.astro';
+import AdBanner from '../../../components/AdBanner.astro';
 import { findPost, formatDate, readTime, translationUrl } from '../../../lib';
 import { SITE_TITLE_EN } from '../../../consts';
 
@@ -36,8 +38,10 @@ const jsonLd = {
       <h1>{d.title}</h1>
       {alternate && <p class="meta"><a href={alternate} lang="ar" hreflang="ar">اقرأ المقال بالعربي</a></p>}
     </header>
+    <div class="post-banner"><AdBanner lang="en" /></div>
     <div class="prose">
       <Content />
     </div>
+    <div class="post-promos"><Promos lang="en" category={d.reviewCategory} /></div>
   </article>
 </Base>

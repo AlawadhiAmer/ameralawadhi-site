@@ -1,0 +1,30 @@
+{
+  "banner": null,
+  "items": [
+    {
+      "kind": "video",
+      "title": "شاهد فيديوهاتي على يوتيوب",
+      "titleEn": "Watch my videos on YouTube",
+      "url": "https://www.youtube.com/@AmerAlawadhi",
+      "img": "/images/links/avatar.jpg"
+    }
+  ],
+  "products": [
+    { "kind": "affiliate", "topics": ["audio", "phones"], "title": "سماعات SOUNDPEATS CC3 Pro بمشبك", "titleEn": "SOUNDPEATS CC3 Pro clip earbuds", "url": "https://geni.us/CC3Pro_YT", "img": "/images/links/link-12.jpg" },
+    { "kind": "affiliate", "topics": ["audio", "phones"], "title": "سماعات UGREEN ClipBuds Pro 2", "titleEn": "UGREEN ClipBuds Pro 2 earbuds", "url": "https://amzn.to/4sM2m7P", "img": "/images/links/link-3.jpg" },
+    { "kind": "affiliate", "topics": ["work", "reading"], "title": "برنامج UPDF لتعديل ملفات PDF", "titleEn": "UPDF PDF editor", "url": "https://updf.com/instagram/ameralawadhi", "img": "/images/links/link-4.png" },
+    { "kind": "product", "topics": ["work"], "title": "طاولة NAVO الكهربائية", "titleEn": "NAVO standing desk", "url": "https://navoergonomics.com/product/height-adjustable-smart-standing-desk/", "img": "/images/links/link-11.webp" },
+    { "kind": "product", "topics": ["gaming"], "title": "لابتوب الألعاب ROG Strix SCAR 18", "titleEn": "ROG Strix SCAR 18 gaming laptop", "url": "https://me-en.store.asus.com/90nr0lf1-m001w0-rog-strix-scar-18-2025.html", "img": "/images/links/link-7.jpeg" },
+    { "kind": "product", "topics": ["gaming", "work"], "title": "كيبورد Oasis الإصدار المحدود", "titleEn": "Oasis limited edition keyboard", "url": "https://cameltech.ae/ar/collections/keyboards/products/limited-edition-oasis-keyboard", "img": "/images/links/link-8.jpeg" },
+    { "kind": "affiliate", "topics": ["wearables"], "title": "خاتم Ultrahuman الذكي", "titleEn": "Ultrahuman smart ring", "url": "https://ultrahuman.com/ameralawadhi", "img": "/images/links/link-10.png" }
+  ],
+  "postTopics": {
+    "سماعات": "audio", "Earbuds": "audio",
+    "هواتف": "phones", "Phones": "phones",
+    "نظارات ذكية": "wearables", "Smart glasses": "wearables",
+    "ألعاب": "gaming", "Gaming": "gaming", "ألعاب PC": "gaming", "PC gaming": "gaming",
+    "مكتب": "work", "Desk": "work", "برامج": "work", "Software": "work",
+    "قراءة": "reading", "Reading": "reading", "أجهزة لوحية": "reading", "Tablets": "reading"
+  },
+  "showAdvertise": true
+}

@@ -66,4 +66,10 @@ Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Fo
 
 ## Privacy policy
 
-`/privacy` and `/en/privacy` cover analytics, the forms, videos and affiliate links: update them when any of those change. The site has no ads, by choice.
+`/privacy` and `/en/privacy` cover analytics, the forms, videos and affiliate links: update them when any of those change.
+
+## Promo space
+
+The blog page and the end of every post show Amer's own promos from `src/data/promos.json`: everything in `items`, then one of `products`. The product matches the topic of the post; on the blog page it follows the topics the visitor has read (kept in their browser only), with some random picks. `postTopics` maps a post's `reviewCategory` to a topic, so add new categories there. Each item has a `kind`: `video` (his own content), `product` (unpaid), `affiliate` (earns a commission) or `brand` (a paid ad). The last two are labelled and get `rel="sponsored"`. One item, one product and the "Your ad could be here" card fill one row; set `showAdvertise` to `false` when the space is full. There is no ad network on the site, by choice: every image is approved by Amer.
+
+The banner at the top of the blog page and of every post invites brands to advertise. To sell it, replace `"banner": null` with `{ "title", "titleEn", "url", "img" }`: it is then labelled as an ad.

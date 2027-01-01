@@ -1,0 +1,89 @@
+---
+// Amer's own promo space: his videos, product links and brand ads he sells himself.
+// To change what shows, edit src/data/promos.json. No ad network is involved.
+import type { Lang } from '../lib';
+import data from '../data/promos.json';
+
+interface Props {
+  lang?: Lang;
+  /** The post's reviewCategory, when shown on a post: picks a product on the same topic. */
+  category?: string;
+}
+const { lang = 'ar', category } = Astro.props;
+const en = lang === 'en';
+
+type Kind = 'video' | 'product' | 'affiliate' | 'brand';
+interface Item { kind: Kind; title: string; titleEn?: string; url: string; img?: string; topics?: string[] }
+const topic = (data.postTopics as Record<string, string>)[category ?? ''];
+// One product shows at a time. They are all in the page and the script below picks; without it, the first one shows.
+const products = [...(data.products as Item[])].sort((x, y) => Number(y.topics?.includes(topic)) - Number(x.topics?.includes(topic)));
+const items = [...(data.items as Item[]), ...products];
+
+// 'brand' is a paid ad and 'affiliate' pays a commission: both are labelled for readers and for Google.
+const labels: Record<Kind, [string, string]> = {
+  video: ['فيديوهاتي', 'My videos'],
+  product: ['منتج من روابطي', 'From my links'],
+  affiliate: ['منتج · رابط بعمولة', 'Product · affiliate link'],
+  brand: ['إعلان', 'Ad'],
+};
+const paid = (kind: Kind) => kind === 'brand' || kind === 'affiliate';
+---
+<aside class="promos" data-topic={topic} aria-label={en ? 'Promotions' : 'مساحة ترويجية'}>
+  <div class="promo-row">
+    {items.map((item) => (
+      <a class="promo" href={item.url} data-topics={item.topics?.join(' ')} hidden={item.topics && item !== products[0]} target="_blank" rel={paid(item.kind) ? 'noopener sponsored' : 'noopener'}>
+        {item.img && <img src={item.img} alt="" width="76" height="76" loading="lazy" decoding="async" />}
+        <span class="promo-text">
+          <small>{labels[item.kind][en ? 1 : 0]}</small>
+          <strong dir="auto">{en ? (item.titleEn ?? item.title) : item.title}</strong>
+        </span>
+      </a>
+    ))}
+    {data.showAdvertise && (
+      <a class="promo promo-open" href={en ? '/en/work-with-me#enquiry' : '/work-with-me#enquiry'}>
+        <span class="promo-text">
+          <small>{en ? 'For brands' : 'للعلامات التجارية'}</small>
+          <strong>{en ? 'Your ad could be here' : 'إعلانك هنا'}</strong>
+          <span>{en ? 'Get in touch' : 'تواصل معي'}</span>
+        </span>
+      </a>
+    )}
+  </div>
+</aside>
+<script is:inline>
+  // Picks the product to show. On a post: one on the same topic. Elsewhere: mostly the topics this visitor has read,
+  // sometimes a surprise. The topics stay in the visitor's own browser and are never sent anywhere.
+  (() => {
+    const box = document.currentScript.previousElementSibling;
+    const all = [...box.querySelectorAll('[data-topics]')];
+    const load = (key) => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
+    const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+    const about = (topic) => all.filter((a) => a.dataset.topics.split(' ').includes(topic));
+    const any = (list) => list[Math.floor(Math.random() * list.length)];
+    const here = box.dataset.topic;
+    let read = load('topics-read');
+    if (here) save('topics-read', (read = [here, ...read].slice(0, 10)));
+    let pool = about(here ?? (Math.random() < 0.75 ? any(read) : undefined));
+    if (!pool.length) pool = all;
+    const last = load('last-product')[0];
+    const fresh = pool.filter((a) => a.href !== last);
+    const pick = any(fresh.length ? fresh : pool);
+    if (!pick) return;
+    all.forEach((a) => { a.hidden = a !== pick; });
+    save('last-product', [pick.href]);
+  })();
+</script>
+<style>
+  .promos { container-type: inline-size; grid-column: 1 / -1; }
+  .promo-row { display: grid; gap: 14px; }
+  @container (min-width: 860px) { .promo-row { gap: 22px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+  .promo { display: flex; align-items: center; gap: 16px; min-height: 108px; padding: 15px 16px; background: var(--ocean); border: 1px solid var(--grid); border-radius: var(--radius); color: var(--text); text-decoration: none; transition: border-color .15s; }
+  .promo[hidden] { display: none; }
+  .promo:hover { border-color: var(--rose); color: var(--text); }
+  .promo img { flex: none; width: 76px; height: 76px; margin: 0; border-radius: 12px; object-fit: cover; background: #fff; }
+  .promo-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.55; }
+  .promo small { color: var(--glow); font-size: .8rem; }
+  .promo strong { color: var(--champagne); font-size: 1.05rem; }
+  .promo-open { border-style: dashed; border-color: var(--bronze); background: none; }
+  .promo-open .promo-text span { color: var(--rose); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+</style>
