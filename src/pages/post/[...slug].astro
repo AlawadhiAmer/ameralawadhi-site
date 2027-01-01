@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Promos from '../../components/Promos.astro';
 import AdBanner from '../../components/AdBanner.astro';
+import SideVideo from '../../components/SideVideo.astro';
 import { findPost, formatDate, slugify, translationUrl } from '../../lib';
 import { SITE_TITLE } from '../../consts';
 
@@ -42,14 +43,17 @@ const jsonLd = {
         </ul>
       )}
     </header>
-    <div class="post-banner"><AdBanner /></div>
-    <div class="prose">
-      <Content />
-      {d.tags.length > 0 && (
-        <ul class="chips" aria-label="الوسوم">
-          {d.tags.map((t) => <li><a href={`/blog/tags/${slugify(t)}`}>#{t}</a></li>)}
-        </ul>
-      )}
+    <div class="post-body">
+      <div class="post-banner"><AdBanner /></div>
+      <div class="prose">
+        <Content />
+        {d.tags.length > 0 && (
+          <ul class="chips" aria-label="الوسوم">
+            {d.tags.map((t) => <li><a href={`/blog/tags/${slugify(t)}`}>#{t}</a></li>)}
+          </ul>
+        )}
+      </div>
+      <SideVideo post={post} />
     </div>
     <div class="post-promos"><Promos category={d.reviewCategory} /></div>
   </article>

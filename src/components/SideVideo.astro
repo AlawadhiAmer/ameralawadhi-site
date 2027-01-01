@@ -1,0 +1,161 @@
+---
+// Small vertical YouTube videos on each post that start by themselves, muted: one on each side of the text on wide screens,
+// one in the middle of it on phones. By default they are random shorts of Amer's from other posts. To promote one video
+// everywhere (a brand's or a new one), fill in "video" in src/data/promos.json: { "youtube", "title", "titleEn", "url", "kind" }.
+// It takes the first place, the only one on phones, and a short of Amer's stays on the other side.
+import type { CollectionEntry } from 'astro:content';
+import { getPosts, postUrl, type Lang } from '../lib';
+import data from '../data/promos.json';
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const en = lang === 'en';
+
+interface Video { youtube: string; title: string; titleEn?: string; url?: string; kind: 'video' | 'product' | 'affiliate' | 'brand' }
+const chosen = data.video as Video | null;
+const short = (p: CollectionEntry<'blog'>) => p.body?.match(/class="video-embed"[^]*?\/embed\/([\w-]{11})/)?.[1];
+const own = short(post);
+const shorts = (await getPosts(lang)).flatMap((p) => {
+  const id = short(p);
+  return id && id !== own && id !== chosen?.youtube && p.id !== post.id ? [{ id, title: p.data.title, url: postUrl(p) }] : [];
+});
+const labels = { video: ['فيديوهاتي', 'My videos'], product: ['منتج من روابطي', 'From my links'], affiliate: ['منتج · رابط بعمولة', 'Product · affiliate link'], brand: ['إعلان', 'Ad'] };
+const places = [
+  chosen
+    ? { choices: [{ id: chosen.youtube, title: en ? (chosen.titleEn ?? chosen.title) : chosen.title, url: chosen.url }], kind: chosen.kind, outside: true }
+    : { choices: shorts, kind: 'video' as const, outside: false },
+  { choices: shorts, kind: 'video' as const, outside: false },
+].filter((place) => place.choices.length > 0);
+---
+{places.length > 0 && (
+  <div class="side-videos">
+    {places.map(({ choices, kind, outside }, i) => (
+      <aside class:list={['side-video', i === 1 && 'sv-second']} aria-label={labels[kind][en ? 1 : 0]} data-choices={JSON.stringify(choices)} hidden>
+        <div class="sv-card">
+          <div class="sv-top"><small>{labels[kind][en ? 1 : 0]}</small><button type="button" aria-label={en ? 'Close video' : 'أغلق الفيديو'}>×</button></div>
+          <div class="sv-frame"></div>
+          <a target={outside ? '_blank' : undefined} rel={kind === 'brand' || kind === 'affiliate' ? 'noopener sponsored' : outside ? 'noopener' : undefined}></a>
+        </div>
+      </aside>
+    ))}
+  </div>
+  <script is:inline>
+    (() => {
+      const boxes = [...document.currentScript.previousElementSibling.children];
+      // On screens with no room beside the text, move into the middle of it: before the section heading closest to
+      // halfway, or between two paragraphs, and never right next to the post's own video.
+      const wide = matchMedia('(min-width: 1240px)');
+      const box = boxes[0];
+      const prose = document.querySelector('.post-body .prose');
+      const home = document.createComment('');
+      box.before(home);
+      const place = () => {
+        if (!box.isConnected) return;
+        if (wide.matches) { home.after(box); return; }
+        const blocks = [...prose.children].filter((el) => el !== box && !el.matches('script, style, .chips'));
+        const total = blocks.reduce((sum, el) => sum + el.textContent.length, 0);
+        const isVideo = (el) => el.matches('.video-embed, .post-video, iframe') || el.querySelector('iframe, video');
+        let before, best = Infinity, done = 0;
+        blocks.forEach((el, i) => {
+          const heading = el.matches('h2, h3');
+          const prev = blocks[i - 1];
+          if (prev && !isVideo(el) && !isVideo(prev) && !prev.matches('h2, h3, h4')) {
+            const distance = Math.abs(done / total - 0.5) + (heading ? 0 : 0.15);
+            if (distance < best) { best = distance; before = el; }
+          }
+          done += el.textContent.length;
+        });
+        if (before) before.before(box); else home.after(box);
+      };
+      place();
+      wide.addEventListener('change', place);
+      // People who save data or turned animations off press play themselves.
+      const auto = !navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // YouTube's rules allow only one player at a time to play by itself, so the two sides take turns. Once the visitor
+      // clicks a video, the turns stop and that one goes on.
+      const sides = [];
+      let active;
+      const update = () => {
+        if (!active?.seen) active = sides.find((side) => side.seen) ?? active;
+        for (const side of sides) {
+          if (side.seen && !side.player) side.load(auto && side === active);
+          else if (auto) side.say(side.seen && side === active ? 'playVideo' : 'pauseVideo');
+        }
+      };
+      const turns = setInterval(() => {
+        const next = sides.find((side) => side.seen && side !== active);
+        if (auto && next && !document.hidden) { active = next; update(); }
+      }, 20000);
+      addEventListener('blur', () => setTimeout(() => {
+        const clicked = sides.find((side) => side.player && side.player === document.activeElement);
+        if (!clicked) return;
+        clearInterval(turns);
+        active = clicked;
+        for (const side of sides) if (side !== clicked) side.say('pauseVideo');
+      }));
+      // YouTube allows autoplay only while more than half of the player is in view, so it starts and pauses with scrolling.
+      const watch = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const side = sides.find((s) => s.frame === entry.target);
+          if (side) side.seen = entry.intersectionRatio > 0.5;
+        }
+        update();
+      }, { threshold: [0, 0.51] });
+      const used = new Set();
+      for (const box of boxes) {
+        // Never the same video on both sides.
+        const list = JSON.parse(box.dataset.choices).filter((v) => !used.has(v.id));
+        if (!list.length) continue;
+        const video = list[Math.floor(Math.random() * list.length)];
+        used.add(video.id);
+        const frame = box.querySelector('.sv-frame');
+        const link = box.querySelector('a');
+        link.textContent = video.title;
+        if (video.url) link.href = video.url;
+        box.hidden = false;
+        const side = { frame, seen: false, player: null };
+        side.say = (func) => side.player?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+        side.load = (autoplay) => {
+          const player = side.player = document.createElement('iframe');
+          // loop + playlist restarts the same video, so YouTube never suggests anyone else's at the end.
+          const options = { autoplay: autoplay ? 1 : 0, mute: 1, loop: 1, playlist: video.id, playsinline: 1, rel: 0, enablejsapi: 1 };
+          player.src = `https://www.youtube-nocookie.com/embed/${video.id}?${new URLSearchParams(options)}`;
+          player.title = video.title;
+          player.allow = 'autoplay; encrypted-media; picture-in-picture';
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.allowFullscreen = true;
+          frame.append(player);
+        };
+        sides.push(side);
+        watch.observe(frame);
+        box.querySelector('button').onclick = () => {
+          watch.unobserve(frame);
+          box.remove();
+          sides.splice(sides.indexOf(side), 1);
+          if (active === side) active = undefined;
+          update();
+        };
+      }
+    })();
+  </script>
+)}
+<style is:global>
+  .post-body { position: relative; max-width: var(--prose); margin: 0 auto; }
+  .side-video { padding: 0 20px; margin: -32px 0 56px; }
+  .prose .side-video { padding: 0; margin: 36px 0; }
+  .side-video[hidden], .sv-second { display: none; }
+  .sv-card { width: 232px; margin: 0 auto; padding: 8px 10px 12px; background: var(--ocean); border: 1px solid var(--grid); border-radius: var(--radius); }
+  .sv-top { display: flex; align-items: center; justify-content: space-between; color: var(--glow); line-height: 1; }
+  .sv-top button { width: 36px; height: 36px; margin-inline-end: -8px; padding: 0; background: none; border: 0; color: var(--glow); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .sv-top button:hover { color: var(--champagne); }
+  .sv-frame { aspect-ratio: 9/16; border-radius: 10px; overflow: hidden; background: #000; }
+  .sv-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .sv-card a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 10px; font-size: .88rem; font-weight: 700; line-height: 1.6; color: var(--champagne); text-decoration: none; }
+  .sv-card a[href]:hover { text-decoration: underline; }
+  @media (min-width: 1240px) {
+    .side-video { position: absolute; top: 16px; bottom: 64px; inset-inline-start: 100%; margin: 0; padding: 0; }
+    .sv-second:not([hidden]) { display: block; inset-inline: auto 100%; }
+    .sv-card { position: sticky; top: 92px; }
+  }
+</style>
