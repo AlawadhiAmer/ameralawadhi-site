@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Promos from '../../components/Promos.astro';
 import { findPost, formatDate, slugify, translationUrl } from '../../lib';
 import { SITE_TITLE } from '../../consts';
 
@@ -48,5 +49,6 @@ const jsonLd = {
         </ul>
       )}
     </div>
+    <div class="post-promos"><Promos /></div>
   </article>
 </Base>

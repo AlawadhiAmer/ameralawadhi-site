@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "kind": "video",
+      "title": "شاهد فيديوهاتي على يوتيوب",
+      "titleEn": "Watch my videos on YouTube",
+      "url": "https://www.youtube.com/@AmerAlawadhi",
+      "img": "/images/links/avatar.jpg"
+    },
+    {
+      "kind": "affiliate",
+      "title": "سماعات SOUNDPEATS CC3 Pro بمشبك",
+      "titleEn": "SOUNDPEATS CC3 Pro clip earbuds",
+      "url": "https://geni.us/CC3Pro_YT",
+      "img": "/images/links/link-12.jpg"
+    }
+  ],
+  "showAdvertise": true
+}

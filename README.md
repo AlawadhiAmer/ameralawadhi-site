@@ -66,4 +66,8 @@ Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Fo
 
 ## Privacy policy
 
-`/privacy` and `/en/privacy` cover analytics, the forms, videos and affiliate links: update them when any of those change. The site has no ads, by choice.
+`/privacy` and `/en/privacy` cover analytics, the forms, videos and affiliate links: update them when any of those change.
+
+## Promo space
+
+The blog page and the end of every post show Amer's own promos from `src/data/promos.json`, in that order. Each item has a `kind`: `video` (his own content), `product` (unpaid), `affiliate` (earns a commission) or `brand` (a paid ad). The last two are labelled and get `rel="sponsored"`. Two items plus the "Your ad could be here" card fit one row; set `showAdvertise` to `false` when the space is full. There is no ad network on the site, by choice: every image is approved by Amer.

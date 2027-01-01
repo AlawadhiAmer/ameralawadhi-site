@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
+import Promos from '../../../components/Promos.astro';
 import { getPosts } from '../../../lib';
 const posts = await getPosts('en');
 ---
@@ -8,8 +9,10 @@ const posts = await getPosts('en');
   <section class="wrap">
     <h1 class="section-title" style="font-size:2rem;margin-top:48px">Blog</h1>
     <p class="meta">Most posts are in Arabic. <a href="/blog" lang="ar" hreflang="ar">See all Arabic posts</a>.</p>
-    <div class="grid">
-      {posts.map((post, i) => <PostCard post={post} eager={i < 3} />)}
+    <div class="grid grid-dense">
+      {posts.slice(0, 3).map((post) => <PostCard post={post} eager />)}
+      <Promos lang="en" />
+      {posts.slice(3).map((post) => <PostCard post={post} />)}
     </div>
   </section>
 </Base>
