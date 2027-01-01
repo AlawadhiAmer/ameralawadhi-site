@@ -74,4 +74,4 @@ The blog page and the end of every post show Amer's own promos from `src/data/pr
 
 The banner at the top of the blog page and of every post invites brands to advertise. To sell it, replace `"banner": null` with `{ "title", "titleEn", "url", "img" }`: it is then labelled as an ad.
 
-Each post also has a small vertical YouTube video that starts by itself, muted: a random short of Amer's from another post. To show one video on every post, replace `"video": null` with `{ "youtube": "<video id>", "title", "titleEn", "url", "kind" }`.
+Each post also has small vertical YouTube videos that start by themselves, muted: one on each side of the text on wide screens, one in the middle of it on phones. They are random shorts of Amer's from other posts. To show one video on every post, replace `"video": null` with `{ "youtube": "<video id>", "title", "titleEn", "url", "kind" }`; on wide screens one of his shorts stays on the other side.
