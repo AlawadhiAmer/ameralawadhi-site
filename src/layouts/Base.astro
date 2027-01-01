@@ -62,7 +62,10 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
     <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Wix answers every /favicon.* address with its own blank icon, so ours lives under /images. */}
+    <link rel="icon" href="/images/icon/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/images/icon/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/images/icon/apple-touch-icon.png" />
     {!en && <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />}
     {altUrl && (
       <Fragment>
@@ -79,7 +82,7 @@ const altUrl = alternate ? new URL(alternate, Astro.site) : undefined;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={image} />}
+    <meta property="og:image" content={new URL(image ?? '/images/icon/icon-512.png', Astro.site)} />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <slot name="head" />
     {GA_MEASUREMENT_ID && (

@@ -19,7 +19,7 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: d.title,
   description: d.description,
-  image: d.cover ? [d.cover] : undefined,
+  image: d.cover ? [new URL(d.cover, Astro.site).href] : undefined,
   datePublished: d.pubDate.toISOString(),
   dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
   inLanguage: 'en',
