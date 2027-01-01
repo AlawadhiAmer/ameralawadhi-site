@@ -70,6 +70,38 @@ const places = [
       };
       place();
       wide.addEventListener('change', place);
+      // People who save data or turned animations off press play themselves.
+      const auto = !navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // YouTube's rules allow only one player at a time to play by itself, so the two sides take turns. Once the visitor
+      // clicks a video, the turns stop and that one goes on.
+      const sides = [];
+      let active;
+      const update = () => {
+        if (!active?.seen) active = sides.find((side) => side.seen) ?? active;
+        for (const side of sides) {
+          if (side.seen && !side.player) side.load(auto && side === active);
+          else if (auto) side.say(side.seen && side === active ? 'playVideo' : 'pauseVideo');
+        }
+      };
+      const turns = setInterval(() => {
+        const next = sides.find((side) => side.seen && side !== active);
+        if (auto && next && !document.hidden) { active = next; update(); }
+      }, 20000);
+      addEventListener('blur', () => setTimeout(() => {
+        const clicked = sides.find((side) => side.player && side.player === document.activeElement);
+        if (!clicked) return;
+        clearInterval(turns);
+        active = clicked;
+        for (const side of sides) if (side !== clicked) side.say('pauseVideo');
+      }));
+      // YouTube allows autoplay only while more than half of the player is in view, so it starts and pauses with scrolling.
+      const watch = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const side = sides.find((s) => s.frame === entry.target);
+          if (side) side.seen = entry.intersectionRatio > 0.5;
+        }
+        update();
+      }, { threshold: [0, 0.51] });
       const used = new Set();
       for (const box of boxes) {
         // Never the same video on both sides.
@@ -82,27 +114,28 @@ const places = [
         link.textContent = video.title;
         if (video.url) link.href = video.url;
         box.hidden = false;
-        // People who save data or turned animations off press play themselves.
-        const auto = !navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let player;
-        const say = (func) => player?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
-        // YouTube allows autoplay only while more than half of the player is in view, so it starts and pauses with scrolling.
-        const watch = new IntersectionObserver(([entry]) => {
-          const seen = entry.intersectionRatio > 0.5;
-          if (player) { if (auto) say(seen ? 'playVideo' : 'pauseVideo'); return; }
-          if (!seen) return;
-          player = document.createElement('iframe');
+        const side = { frame, seen: false, player: null };
+        side.say = (func) => side.player?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+        side.load = (autoplay) => {
+          const player = side.player = document.createElement('iframe');
           // loop + playlist restarts the same video, so YouTube never suggests anyone else's at the end.
-          const options = { autoplay: auto ? 1 : 0, mute: 1, loop: 1, playlist: video.id, playsinline: 1, rel: 0, enablejsapi: 1 };
+          const options = { autoplay: autoplay ? 1 : 0, mute: 1, loop: 1, playlist: video.id, playsinline: 1, rel: 0, enablejsapi: 1 };
           player.src = `https://www.youtube-nocookie.com/embed/${video.id}?${new URLSearchParams(options)}`;
           player.title = video.title;
           player.allow = 'autoplay; encrypted-media; picture-in-picture';
           player.referrerPolicy = 'strict-origin-when-cross-origin';
           player.allowFullscreen = true;
           frame.append(player);
-        }, { threshold: [0, 0.51] });
+        };
+        sides.push(side);
         watch.observe(frame);
-        box.querySelector('button').onclick = () => { watch.disconnect(); box.remove(); };
+        box.querySelector('button').onclick = () => {
+          watch.unobserve(frame);
+          box.remove();
+          sides.splice(sides.indexOf(side), 1);
+          if (active === side) active = undefined;
+          update();
+        };
       }
     })();
   </script>
