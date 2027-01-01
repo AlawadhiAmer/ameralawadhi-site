@@ -64,6 +64,6 @@ Both forms post to `src/pages/api/contact.ts`, which saves the message in Wix Fo
 
 `netlify.toml` stops Netlify from building, so its last copy of the old site stays as it was.
 
-## Ads
+## Privacy policy
 
-Google AdSense is set by `ADSENSE_PUBLISHER_ID` in `src/consts.ts`. `/ads.txt` is a Wix setting (dashboard, Marketing Integrations, Ads.txt): Wix ignores an `ads.txt` in `public/`. Keep both IDs the same. The ad code loads only on blog posts, so the other pages stay free of ads. The privacy policy (`/privacy`, `/en/privacy`) covers ads, analytics and the forms: update it when any of those change.
+`/privacy` and `/en/privacy` cover analytics, the forms, videos and affiliate links: update them when any of those change. The site has no ads, by choice.
